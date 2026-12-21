@@ -600,9 +600,9 @@ nav ul li a:focus-visible::after {
 }
 
 .banner-zariadenia {
-  background-image: url("img/galeria/semitech-nadoba.png");
+  background-image: url("img/galeria/semitech-zariadenie-1.png");
   background-size: contain;
-  background-position: center 8px;
+  background-position: center 6px;
 }
 
 .banner-haly {
