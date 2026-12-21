@@ -39,7 +39,7 @@
     "banner.haly_sub": { sk: "Projekty na kľúč", cs: "Projekty na klíč", en: "Turnkey projects" },
     "banner.abrazivo": { sk: "Trysky", cs: "Trysky", en: "Nozzles" },
     "banner.abrazivo_sub": { sk: "Flo-Blast™ Venturi, uhlové, valcové, B₄C", cs: "Flo-Blast™ Venturi, úhlové, válcové, B₄C", en: "Flo-Blast™ Venturi, angled, straight bore, B₄C" },
-    "banner.masky": { sk: "Ochranné masky a odevy", cs: "Ochranné masky a oděvy", en: "Protective Masks & PPE" },
+    "banner.masky": { sk: "Ochranné masky a overaly", cs: "Ochranné masky a overaly", en: "Protective Masks & Coveralls" },
     "banner.masky_sub": { sk: "Masky Panorama/Nova, filtre, koža", cs: "Masky Panorama/Nova, filtry, kůže", en: "Panorama/Nova helmets, filters, leather" },
 
     "onas.badge": { sk: "O spoločnosti SEMI / Semi s.r.o.", cs: "O společnosti SEMI / Semi s.r.o.", en: "About SEMI / Semi s.r.o." },
