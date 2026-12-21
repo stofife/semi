@@ -8,7 +8,7 @@
   var PDF_PATH = "catalogues/FloBlast-Catalogue-2026.pdf";
 
   var translations = {
-    "nav.home": { sk: "Domov", cs: "Domů", en: "Home" },
+    "nav.home": { sk: "Home", cs: "Home", en: "Home" },
     "nav.produkty": { sk: "Produkty", cs: "Produkty", en: "Products" },
     "nav.katalogy": { sk: "Katalógy", cs: "Katalogy", en: "Catalogues" },
     "nav.galeria": { sk: "Galéria", cs: "Galerie", en: "Gallery" },
