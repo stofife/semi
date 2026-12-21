@@ -367,45 +367,33 @@
               </div>
 
               <div class="form-group">
-                <label class="group-label" data-i18n="formular.label_interests">O čo máte záujem? (môžete vybrať viac možností)</label>
+                <label class="group-label" data-i18n="formular.label_interests">O čo máte záujem?</label>
                 <div id="interest-chips" class="interest-chips"></div>
               </div>
 
-              <div class="form-group">
+              <div class="form-group is-hidden" id="selected-products-group">
                 <label class="group-label" data-i18n="formular.label_selected">Vybrané produkty z katalógu</label>
                 <div id="inquiry-selected-list" class="selected-list"></div>
               </div>
 
-              <div class="form-row-2">
+              <div class="form-row-3">
                 <div class="form-group">
-                  <label for="firma" data-i18n="formular.label_firma">Názov firmy *</label>
-                  <input type="text" id="firma" name="firma" data-i18n-placeholder="formular.placeholder_firma" placeholder="Napr. KOVO Strojárne s.r.o." required>
+                  <label for="firma" data-i18n="formular.label_firma">Meno / Firma *</label>
+                  <input type="text" id="firma" name="firma" data-i18n-placeholder="formular.placeholder_firma" placeholder="Vaše meno alebo firma" required>
                 </div>
-                <div class="form-group">
-                  <label for="meno" data-i18n="formular.label_meno">Meno a priezvisko</label>
-                  <input type="text" id="meno" name="meno" data-i18n-placeholder="formular.placeholder_meno" placeholder="Vaše meno">
-                </div>
-              </div>
-
-              <div class="form-row-2">
                 <div class="form-group">
                   <label for="email" data-i18n="formular.label_email">E-mail *</label>
                   <input type="email" id="email" name="email" data-i18n-placeholder="formular.placeholder_email" placeholder="vas@email.sk" required>
                 </div>
                 <div class="form-group">
                   <label for="telefon" data-i18n="formular.label_telefon">Telefón</label>
-                  <input type="tel" id="telefon" name="telefon" data-i18n-placeholder="formular.placeholder_telefon" placeholder="+421 / +420 ...">
+                  <input type="tel" id="telefon" name="telefon" data-i18n-placeholder="formular.placeholder_telefon" placeholder="+421 ...">
                 </div>
               </div>
 
               <div class="form-group">
-                <label for="produkt" data-i18n="formular.label_produkt">Ďalšie produkty / objednávacie kódy</label>
-                <input type="text" id="produkt" name="produkt" data-i18n-placeholder="formular.placeholder_produkt" placeholder="Napr. Pilot 200, FBC 32-5/50 (3 ks), Maska Panorama...">
-              </div>
-
-              <div class="form-group">
-                <label for="dotaz" data-i18n="formular.label_dotaz">Váš dotaz / technické požiadavky *</label>
-                <textarea id="dotaz" name="dotaz" rows="4" data-i18n-placeholder="formular.placeholder_dotaz" placeholder="Popíšte požadovaný materiál, množstvo, pracovný tlak alebo termín dodania..." required></textarea>
+                <label for="dotaz" data-i18n="formular.label_dotaz">Správa / dopyt *</label>
+                <textarea id="dotaz" name="dotaz" rows="4" data-i18n-placeholder="formular.placeholder_dotaz" placeholder="Napíšte, čo potrebujete (napr. produkt, kód, množstvo alebo otázku)..." required></textarea>
               </div>
 
               <div id="form-status" class="form-status" role="status" aria-live="polite"></div>

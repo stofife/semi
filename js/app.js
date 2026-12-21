@@ -164,25 +164,25 @@
     "formular.info_cz": { sk: "SemiTech — Česká republika", cs: "SemiTech — Česká republika", en: "SemiTech — Czech Republic" },
     "formular.info_sk": { sk: "SEMI — Semi s.r.o. (Slovenská republika)", cs: "SEMI — Semi s.r.o. (Slovenská republika)", en: "SEMI — Semi s.r.o. (Slovak Republic)" },
     "formular.info_services": { sk: "Zákazkové pieskovacie práce (box 8 × 4 × 3 m)", cs: "Zakázkové pískovací práce (box 8 × 4 × 3 m)", en: "Contract Blasting Services (8 × 4 × 3 m booth)" },
-    "formular.label_interests": { sk: "O čo máte záujem? (môžete vybrať viac možností)", cs: "O co máte zájem? (můžete vybrat více možností)", en: "What are you interested in? (select all that apply)" },
+    "formular.label_interests": { sk: "O čo máte záujem?", cs: "O co máte zájem?", en: "What are you interested in?" },
     "formular.label_selected": { sk: "Vybrané produkty z katalógu", cs: "Vybrané produkty z katalogu", en: "Selected products from catalogue" },
     "formular.selected_empty": {
       sk: "Zatiaľ ste nepridali konkrétne položky — môžete ich pridať tlačidlom „+ Do dopytu“ pri produktoch alebo napísať nižšie.",
       cs: "Zatím jste nepřidali konkrétní položky — můžete je přidat tlačítkem „+ Do poptávky“ u produktů nebo napsat níže.",
       en: "No specific items added yet — click \"+ Add to Inquiry\" on any product above or enter them below."
     },
-    "formular.label_firma": { sk: "Názov firmy *", cs: "Název firmy *", en: "Company name *" },
-    "formular.placeholder_firma": { sk: "Napr. KOVO Strojárne s.r.o.", cs: "Např. KOVO Strojírny s.r.o.", en: "e.g. Acme Metalworks Ltd." },
+    "formular.label_firma": { sk: "Meno / Firma *", cs: "Jméno / Firma *", en: "Name / Company *" },
+    "formular.placeholder_firma": { sk: "Vaše meno alebo firma", cs: "Vaše jméno nebo firma", en: "Your name or company" },
     "formular.label_meno": { sk: "Meno a priezvisko", cs: "Jméno a příjmení", en: "Contact person" },
     "formular.placeholder_meno": { sk: "Vaše meno", cs: "Vaše jméno", en: "Your name" },
     "formular.label_email": { sk: "E-mail *", cs: "E-mail *", en: "Email *" },
     "formular.placeholder_email": { sk: "vas@email.sk", cs: "vas@email.cz", en: "you@company.com" },
     "formular.label_telefon": { sk: "Telefón", cs: "Telefon", en: "Phone" },
-    "formular.placeholder_telefon": { sk: "+421 / +420 ...", cs: "+420 / +421 ...", en: "+420 / +421 ..." },
+    "formular.placeholder_telefon": { sk: "+421 ...", cs: "+420 ...", en: "+421 ..." },
     "formular.label_produkt": { sk: "Ďalšie produkty / objednávacie kódy", cs: "Další produkty / objednací kódy", en: "Additional products / part codes" },
     "formular.placeholder_produkt": { sk: "Napr. Pilot 200, FBC 32-5/50 (3 ks), Maska Panorama...", cs: "Např. Pilot 200, FBC 32-5/50 (3 ks), Maska Panorama...", en: "e.g. Pilot 200, FBC 32-5/50 (3 pcs), Panorama Helmet..." },
-    "formular.label_dotaz": { sk: "Váš dotaz / technické požiadavky *", cs: "Váš dotaz / technické požadavky *", en: "Your inquiry / technical requirements *" },
-    "formular.placeholder_dotaz": { sk: "Popíšte požadovaný materiál, množstvo, pracovný tlak alebo termín dodania...", cs: "Popište požadovaný materiál, množství, pracovní tlak nebo termín dodání...", en: "Describe quantities, abrasive type, operating pressure, or delivery timeline..." },
+    "formular.label_dotaz": { sk: "Správa / dopyt *", cs: "Zpráva / poptávka *", en: "Message / Inquiry *" },
+    "formular.placeholder_dotaz": { sk: "Napíšte, čo potrebujete (napr. produkt, kód, množstvo alebo otázku)...", cs: "Napište, co potřebujete (např. produkt, kód, množství nebo dotaz)...", en: "Tell us what you need (e.g. product, code, quantity, or question)..." },
     "formular.submit": { sk: "Odoslať dopyt e-mailom", cs: "Odeslat poptávku e-mailem", en: "Send Inquiry by Email" },
     "formular.sending": { sk: "Odosielam dopyt...", cs: "Odesílám poptávku...", en: "Sending inquiry..." },
     "formular.success_server": {
@@ -285,6 +285,7 @@
 
   function renderInquiryCart() {
     var wrap = document.getElementById("inquiry-selected-list");
+    var group = document.getElementById("selected-products-group");
     var fab = document.getElementById("inquiry-fab");
     var fabCount = document.getElementById("inquiry-fab-count");
     var totalQty = state.inquiryItems.reduce(function (sum, it) { return sum + it.qty; }, 0);
@@ -294,9 +295,13 @@
       fab.classList.toggle("visible", totalQty > 0);
     }
 
+    if (group) {
+      group.classList.toggle("is-hidden", state.inquiryItems.length === 0);
+    }
+
     if (!wrap) return;
     if (state.inquiryItems.length === 0) {
-      wrap.innerHTML = '<p class="selected-empty">' + escapeHtml(t("formular.selected_empty")) + "</p>";
+      wrap.innerHTML = "";
       return;
     }
 
@@ -731,7 +736,6 @@
       "",
       "━━━ " + copy.secContact + " ━━━━━━━━━━━━━━━━━━━━━━━━━━",
       "• " + copy.firma + ": " + fields.firma,
-      "• " + copy.meno + ": " + (fields.meno || copy.none),
       "• " + copy.email + ": " + fields.email,
       "• " + copy.telefon + ": " + (fields.telefon || copy.none),
       ""
@@ -775,10 +779,10 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var firma = form.firma.value.trim();
-      var meno = form.meno.value.trim();
+      var meno = form.meno ? form.meno.value.trim() : "";
       var email = form.email.value.trim();
       var telefon = form.telefon.value.trim();
-      var extraProdukt = form.produkt.value.trim();
+      var extraProdukt = form.produkt ? form.produkt.value.trim() : "";
       var dotaz = form.dotaz.value.trim();
 
       if (!firma || !email || email.indexOf("@") === -1 || !dotaz) {
@@ -949,9 +953,9 @@
       promoCard.addEventListener("click", function () {
         state.selectedInterests.add("masks");
         renderInterestChips();
-        var prodInput = document.getElementById("produkt");
-        if (prodInput && !prodInput.value.trim()) {
-          prodInput.value = t("hero.promo_masks_title");
+        var msgInput = document.getElementById("dotaz");
+        if (msgInput && !msgInput.value.trim()) {
+          msgInput.value = t("hero.promo_masks_title") + " — ";
         }
         scrollToPageTarget("#formular");
       });

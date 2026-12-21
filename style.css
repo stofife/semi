@@ -1757,10 +1757,20 @@ footer[id] {
   color: var(--navy-800);
 }
 
+.form-group.is-hidden {
+  display: none;
+}
+
 .form-row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
 }
 
 .inquiry-card input[type="text"],
@@ -2639,7 +2649,8 @@ footer {
   .product-grid,
   .toc-grid,
   .materials-grid,
-  .form-row-2 {
+  .form-row-2,
+  .form-row-3 {
     grid-template-columns: 1fr;
   }
   .product-grid {
