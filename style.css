@@ -647,9 +647,9 @@ nav ul li a:focus-visible::after {
 }
 
 .banner-label strong {
-  font-size: 1.45rem;
-  font-weight: 800;
-  line-height: 1.2;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .banner-label small {
@@ -2207,7 +2207,7 @@ footer {
     padding-right: 0;
   }
   .banner-label strong {
-    font-size: 1.12rem;
+    font-size: 0.95rem;
   }
   .banner-label small {
     font-size: 0.74rem;
