@@ -20,7 +20,7 @@ if ($honeypot !== '') {
 }
 
 $RECIPIENT_EMAIL = 'semi@semi.sk';
-$CC_EMAIL = 'office@semi.sk'; // Optional: e.g. 'office@semi.sk'
+$CC_EMAIL = 'info@semi.sk';
 
 $company   = trim($_POST['firma'] ?? '');
 $name      = trim($_POST['meno'] ?? '');

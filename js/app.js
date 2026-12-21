@@ -4,6 +4,7 @@
 
   var DATA = window.SEMITECH_DATA;
   var RECIPIENT_EMAIL = "semi@semi.sk";
+  var CC_EMAIL = "info@semi.sk";
   var PDF_PATH = "catalogues/FloBlast-Catalogue-2026.pdf";
 
   var translations = {
@@ -717,84 +718,39 @@
       var fullText = buildInquirySummaryText(payload);
       var mailtoHref =
         "mailto:" + RECIPIENT_EMAIL +
-        "?subject=" + encodeURIComponent("SEMI dopyt: " + firma) +
+        "?cc=" + encodeURIComponent(CC_EMAIL) +
+        "&subject=" + encodeURIComponent("SEMI dopyt: " + firma) +
         "&body=" + encodeURIComponent(fullText);
 
-      var submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = t("formular.sending");
-      }
+      statusBox.className = "form-status status-ready";
+      statusBox.innerHTML =
+        "<p>" + escapeHtml(t("formular.mailto_ready")) + "</p>" +
+        '<div class="status-actions">' +
+          '<a class="btn-primary" href="' + mailtoHref + '">' + escapeHtml(t("formular.open_mail")) + "</a>" +
+          '<button type="button" class="btn-outline" id="copy-inquiry-btn">' + escapeHtml(t("formular.copy_text")) + "</button>" +
+        "</div>";
 
-      var showMailtoFallback = function () {
-        statusBox.className = "form-status status-ready";
-        statusBox.innerHTML =
-          "<p>" + escapeHtml(t("formular.mailto_ready")) + "</p>" +
-          '<div class="status-actions">' +
-            '<a class="btn-primary" href="' + mailtoHref + '">' + escapeHtml(t("formular.open_mail")) + "</a>" +
-            '<button type="button" class="btn-outline" id="copy-inquiry-btn">' + escapeHtml(t("formular.copy_text")) + "</button>" +
-          "</div>";
-
-        var copyBtn = document.getElementById("copy-inquiry-btn");
-        if (copyBtn) {
-          copyBtn.addEventListener("click", function () {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(fullText).then(function () {
-                showToast(t("formular.copied"));
-              });
-            } else {
-              var ta = document.createElement("textarea");
-              ta.value = fullText;
-              document.body.appendChild(ta);
-              ta.select();
-              document.execCommand("copy");
-              document.body.removeChild(ta);
+      var copyBtn = document.getElementById("copy-inquiry-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullText).then(function () {
               showToast(t("formular.copied"));
-            }
-          });
-        }
-      };
-
-      var restoreBtn = function () {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = t("formular.submit");
-        }
-      };
-
-      // Try PHP backend when running over HTTP/HTTPS; otherwise present instant email client + copy option
-      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-        var fd = new FormData();
-        Object.keys(payload).forEach(function (k) { fd.append(k, payload[k]); });
-        fd.append("website", form.website ? form.website.value : "");
-
-        fetch("send-inquiry.php", { method: "POST", body: fd })
-          .then(function (res) {
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            return res.json();
-          })
-          .then(function (json) {
-            if (json && json.ok) {
-              statusBox.className = "form-status status-success";
-              statusBox.innerHTML = "<p>" + escapeHtml(t("formular.success_server")) + "</p>";
-              form.reset();
-              state.inquiryItems = [];
-              state.selectedInterests.clear();
-              renderInquiryCart();
-              renderInterestChips();
-              renderProducts();
-            } else {
-              showMailtoFallback();
-            }
-          })
-          .catch(function () {
-            showMailtoFallback();
-          })
-          .finally(restoreBtn);
-      } else {
-        showMailtoFallback();
-        restoreBtn();
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = fullText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(t("formular.copied"));
+          }
+        });
       }
+
+      // Immediately open the user's default mail client with pre-filled recipient, CC, subject, and body
+      window.location.href = mailtoHref;
     });
   }
 
