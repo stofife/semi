@@ -535,7 +535,7 @@ nav ul li a:focus-visible::after {
   font-family: inherit;
   cursor: pointer;
   overflow: hidden;
-  background-color: #1f3357;
+  background-color: #ffffff;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -564,11 +564,11 @@ nav ul li a:focus-visible::after {
 }
 
 .banner-abrazivo {
-  background-image: url("img/trysky.jpg");
+  background-image: url("img/banner-trysky-white.jpg");
 }
 
 .banner-odevy {
-  background-image: url("img/kolaz-safety.png");
+  background-image: url("img/banner-safety-white.jpg");
   background-position: center top;
   border-right: none;
 }
