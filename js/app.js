@@ -653,23 +653,105 @@
   }
 
   function buildInquirySummaryText(fields) {
+    var lang = fields.lang || state.lang || "sk";
+    var copy = {
+      sk: {
+        greeting: "Dobrý deň,",
+        intro: "zasielam nezáväzný dopyt prostredníctvom webovej stránky SEMI s.r.o. Prosím o vypracovanie cenovej ponuky a technického odporúčania.",
+        secContact: "KONTAKTNÉ ÚDAJE",
+        firma: "Firma",
+        meno: "Kontaktná osoba",
+        email: "E-mail",
+        telefon: "Telefón",
+        secInterests: "OBLASTI ZÁUJMU",
+        secProducts: "VYBRANÉ PRODUKTY / OBJEDNÁVACIE KÓDY",
+        secMessage: "DOPYT A TECHNICKÉ POŽIADAVKY",
+        none: "Neuvedené",
+        closing: "Ďakujem vopred za skorú odpoveď.",
+        regards: "S pozdravom,",
+        footer: "Odoslané cez formulár www.semi.sk"
+      },
+      cs: {
+        greeting: "Dobrý den,",
+        intro: "zasílám nezávaznou poptávku prostřednictvím webové stránky SEMI s.r.o. Prosím o vypracování cenové nabídky a technického doporučení.",
+        secContact: "KONTAKTNÍ ÚDAJE",
+        firma: "Firma",
+        meno: "Kontaktní osoba",
+        email: "E-mail",
+        telefon: "Telefon",
+        secInterests: "OBLASTI ZÁJMU",
+        secProducts: "VYBRANÉ PRODUKTY / OBJEDNACÍ KÓDY",
+        secMessage: "POPTÁVKA A TECHNICKÉ POŽADAVKY",
+        none: "Neuvedeno",
+        closing: "Předem děkuji za brzkou odpověď.",
+        regards: "S pozdravem,",
+        footer: "Odesláno přes formulář www.semi.sk"
+      },
+      en: {
+        greeting: "Hello,",
+        intro: "I am sending a non-binding inquiry via the SEMI s.r.o. website. Please provide a quotation and technical recommendation.",
+        secContact: "CONTACT DETAILS",
+        firma: "Company",
+        meno: "Contact Person",
+        email: "Email",
+        telefon: "Phone",
+        secInterests: "AREAS OF INTEREST",
+        secProducts: "SELECTED PRODUCTS / PART CODES",
+        secMessage: "INQUIRY & TECHNICAL REQUIREMENTS",
+        none: "Not specified",
+        closing: "Thank you in advance for your prompt response.",
+        regards: "Best regards,",
+        footer: "Sent via www.semi.sk inquiry form"
+      }
+    }[lang] || {};
+
+    var now = new Date();
+    var dateStr = now.toLocaleDateString(lang === "en" ? "en-GB" : lang === "cs" ? "cs-CZ" : "sk-SK", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    });
+
     var lines = [
-      "SEMI — Zákaznícky dopyt",
-      "===========================",
-      "Firma: " + fields.firma,
-      "Kontaktná osoba: " + (fields.meno || "-"),
-      "E-mail: " + fields.email,
-      "Telefón: " + (fields.telefon || "-"),
+      copy.greeting,
       "",
-      "Oblasti záujmu:",
-      fields.zaujmy || "-",
+      copy.intro,
       "",
-      "Vybrané produkty / kódy:",
-      fields.produkty || "-",
-      "",
-      "Dotaz / technické požiadavky:",
-      fields.dotaz
+      "━━━ " + copy.secContact + " ━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "• " + copy.firma + ": " + fields.firma,
+      "• " + copy.meno + ": " + (fields.meno || copy.none),
+      "• " + copy.email + ": " + fields.email,
+      "• " + copy.telefon + ": " + (fields.telefon || copy.none),
+      ""
     ];
+
+    if (fields.zaujmyList && fields.zaujmyList.length > 0) {
+      lines.push("━━━ " + copy.secInterests + " ━━━━━━━━━━━━━━━━━━━━━━━━━━");
+      fields.zaujmyList.forEach(function (item) {
+        lines.push("▸ " + item);
+      });
+      lines.push("");
+    }
+
+    if (fields.produktyList && fields.produktyList.length > 0) {
+      lines.push("━━━ " + copy.secProducts + " ━━━━━━━━━━");
+      fields.produktyList.forEach(function (item, idx) {
+        lines.push((idx + 1) + ". " + item);
+      });
+      lines.push("");
+    }
+
+    lines.push("━━━ " + copy.secMessage + " ━━━━━━━━━━━━━━");
+    lines.push(fields.dotaz);
+    lines.push("");
+    lines.push("────────────────────────────────────────");
+    lines.push(copy.closing);
+    lines.push("");
+    lines.push(copy.regards);
+    lines.push(fields.meno ? fields.meno + " (" + fields.firma + ")" : fields.firma);
+    lines.push("");
+    lines.push(copy.footer + " • " + dateStr);
+
     return lines.join("\n");
   }
 
@@ -698,10 +780,10 @@
         .map(function (o) { return loc(o.label); });
 
       var productsLines = state.inquiryItems.map(function (it) {
-        return "- " + (it.code ? "[" + it.code + "] " : "") + it.label + " × " + it.qty + " ks";
+        return (it.code ? "[" + it.code + "] " : "") + it.label + " × " + it.qty + " ks";
       });
       if (extraProdukt) {
-        productsLines.push("- " + extraProdukt);
+        productsLines.push(extraProdukt);
       }
 
       var payload = {
@@ -710,16 +792,24 @@
         email: email,
         telefon: telefon,
         zaujmy: interestsList.join(", "),
+        zaujmyList: interestsList,
         produkty: productsLines.join("\n"),
+        produktyList: productsLines,
         dotaz: dotaz,
         lang: state.lang
       };
+
+      var subjectPrefix = state.lang === "en"
+        ? "Product Inquiry — "
+        : state.lang === "cs"
+          ? "Nezávazná poptávka — "
+          : "Nezáväzný dopyt — ";
 
       var fullText = buildInquirySummaryText(payload);
       var mailtoHref =
         "mailto:" + RECIPIENT_EMAIL +
         "?cc=" + encodeURIComponent(CC_EMAIL) +
-        "&subject=" + encodeURIComponent("SEMI dopyt: " + firma) +
+        "&subject=" + encodeURIComponent(subjectPrefix + firma + " | SEMI s.r.o.") +
         "&body=" + encodeURIComponent(fullText);
 
       statusBox.className = "form-status status-ready";
