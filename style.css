@@ -563,7 +563,7 @@ nav ul li a:focus-visible::after {
 
 .banner-kategorie {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
 }
 
 .banner-polozka {
@@ -616,7 +616,20 @@ nav ul li a:focus-visible::after {
 .banner-odevy {
   background-image: url("img/banner-safety-white.jpg");
   background-position: center top;
+}
+
+.banner-wip {
+  background-color: #111111;
+  background-image:
+    linear-gradient(45deg, #ff00ff 25%, transparent 25%),
+    linear-gradient(-45deg, #ff00ff 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ff00ff 75%),
+    linear-gradient(-45deg, transparent 75%, #ff00ff 75%);
+  background-size: 48px 48px;
+  background-position: 0 0, 0 24px, 24px -24px, -24px 0;
+  background-repeat: repeat;
   border-right: none;
+  cursor: default;
 }
 
 .banner-label {
@@ -2107,6 +2120,10 @@ footer {
     height: 220px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   }
+  .banner-wip {
+    grid-column: 1 / -1;
+    height: 150px;
+  }
   .about-grid {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -2181,6 +2198,10 @@ footer {
   }
   .banner-polozka:nth-child(2n) {
     border-right: none;
+  }
+  .banner-wip {
+    grid-column: 1 / -1;
+    height: 120px;
   }
   .banner-label {
     padding-right: 0;
