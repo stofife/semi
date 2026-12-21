@@ -175,13 +175,48 @@ header {
   padding: 0 0 0 24px;
 }
 
-.logo {
+.header-brand {
   justify-self: start;
   align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 8px 0;
+}
+
+.logo {
   display: inline-flex;
   align-items: flex-end;
   gap: 7px;
   text-decoration: none;
+}
+
+.header-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  line-height: 1.2;
+}
+
+.header-contacts a {
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.header-contacts a:hover,
+.header-contacts a:focus-visible {
+  color: var(--blue-600);
+  text-decoration: underline;
+}
+
+.header-contacts span {
+  color: var(--slate-500);
+  opacity: 0.65;
 }
 
 .logo img {
@@ -2008,7 +2043,7 @@ footer {
     height: 40px;
     padding: 8px;
     position: absolute;
-    top: -48px;
+    top: -58px;
     right: 0;
   }
   .lang-switch {
@@ -2079,14 +2114,18 @@ footer {
     padding: 10px 16px;
   }
   .logo img {
-    height: 42px;
+    height: 40px;
   }
   .logo-suffix {
-    font-size: 1.02rem;
-    padding-bottom: 4px;
+    font-size: 0.98rem;
+    padding-bottom: 3px;
+  }
+  .header-contacts {
+    font-size: 0.7rem;
+    gap: 5px;
   }
   .nav-toggle {
-    top: -46px;
+    top: -52px;
   }
   .lang-trigger {
     padding: 6px 10px 6px 9px;
