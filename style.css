@@ -518,7 +518,7 @@ nav ul li a:focus-visible::after {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 400px 1fr;
+  grid-template-columns: 340px 1fr;
   gap: 44px;
   align-items: center;
 }
@@ -577,21 +577,20 @@ nav ul li a:focus-visible::after {
 
 .hero-showcase-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  grid-template-columns: 1fr;
   transition: opacity 0.22s ease;
 }
 
 .hero-showcase-grid.fading {
-  opacity: 0.25;
+  opacity: 0.2;
 }
 
 .hero-mini-card {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 8px;
-  border-radius: 12px;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.08);
   color: var(--white);
@@ -608,13 +607,13 @@ nav ul li a:focus-visible::after {
 }
 
 .hero-mini-media {
-  height: 86px;
-  border-radius: 8px;
+  height: 170px;
+  border-radius: 10px;
   background: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 12px;
   overflow: hidden;
 }
 
@@ -624,11 +623,31 @@ nav ul li a:focus-visible::after {
   object-fit: contain;
 }
 
-.hero-mini-title {
-  font-size: 0.76rem;
+.hero-mini-badge {
+  align-self: flex-start;
+  font-size: 0.7rem;
   font-weight: 700;
-  line-height: 1.25;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(0, 174, 239, 0.24);
+  color: #84dcff;
+}
+
+.hero-mini-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--white);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-mini-summary {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(232, 241, 255, 0.8);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -2425,7 +2444,7 @@ footer {
     padding: 12px;
   }
   .hero-mini-media {
-    height: 74px;
+    height: 145px;
   }
   .hero-eyebrow {
     font-size: 0.72rem;

@@ -852,15 +852,13 @@
   }
 
   /* ==================== HERO RANDOM PRODUCT SHOWCASE ==================== */
-  function pickRandomHeroProducts(count) {
+  function pickRandomHeroProduct(excludeId) {
     var pool = (DATA && DATA.products) ? DATA.products.slice() : [];
-    for (var i = pool.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = pool[i];
-      pool[i] = pool[j];
-      pool[j] = tmp;
+    if (pool.length === 0) return null;
+    if (pool.length > 1 && excludeId) {
+      pool = pool.filter(function (p) { return p.id !== excludeId; });
     }
-    return pool.slice(0, count || 4);
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   function renderHeroShowcase() {
@@ -868,54 +866,76 @@
     if (!grid || !DATA || !DATA.products) return;
 
     if (!state.heroShowcaseIds || state.heroShowcaseIds.length === 0) {
-      state.heroShowcaseIds = pickRandomHeroProducts(4).map(function (p) { return p.id; });
+      var first = pickRandomHeroProduct(null);
+      state.heroShowcaseIds = first ? [first.id] : [];
     }
 
-    var items = state.heroShowcaseIds
-      .map(function (id) { return DATA.products.find(function (p) { return p.id === id; }); })
-      .filter(Boolean);
+    var p = DATA.products.find(function (item) { return item.id === state.heroShowcaseIds[0]; });
+    if (!p) return;
 
-    grid.innerHTML = items.map(function (p) {
-      var pName = loc(p.name);
-      return (
-        '<button type="button" class="hero-mini-card" data-id="' + escapeHtml(p.id) + '">' +
-          '<span class="hero-mini-media">' +
-            '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(pName) + '">' +
-          "</span>" +
-          '<span class="hero-mini-title">' + escapeHtml(pName) + "</span>" +
-        "</button>"
-      );
-    }).join("");
+    var pName = loc(p.name);
+    var pBadge = loc(p.badge);
+    var pSummary = loc(p.summary);
 
-    grid.querySelectorAll(".hero-mini-card").forEach(function (card) {
+    grid.innerHTML =
+      '<button type="button" class="hero-mini-card" data-id="' + escapeHtml(p.id) + '">' +
+        '<span class="hero-mini-media">' +
+          '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(pName) + '">' +
+        "</span>" +
+        '<span class="hero-mini-badge">' + escapeHtml(pBadge) + "</span>" +
+        '<span class="hero-mini-title">' + escapeHtml(pName) + "</span>" +
+        '<span class="hero-mini-summary">' + escapeHtml(pSummary) + "</span>" +
+      "</button>";
+
+    var card = grid.querySelector(".hero-mini-card");
+    if (card) {
       card.addEventListener("click", function () {
-        var prod = DATA.products.find(function (p) { return p.id === card.getAttribute("data-id"); });
-        if (prod) openProductModal(prod);
+        openProductModal(p);
       });
-    });
+    }
   }
 
   function initHeroShowcase() {
+    var showcase = document.querySelector(".hero-showcase");
     var grid = document.getElementById("hero-showcase-grid");
     var shuffleBtn = document.getElementById("hero-showcase-shuffle");
     if (!grid) return;
 
+    var isHovered = false;
+
     function refreshShowcase() {
       grid.classList.add("fading");
       setTimeout(function () {
-        state.heroShowcaseIds = pickRandomHeroProducts(4).map(function (p) { return p.id; });
-        renderHeroShowcase();
+        var currentId = state.heroShowcaseIds && state.heroShowcaseIds[0];
+        var next = pickRandomHeroProduct(currentId);
+        if (next) {
+          state.heroShowcaseIds = [next.id];
+          renderHeroShowcase();
+        }
         grid.classList.remove("fading");
       }, 180);
     }
 
-    var autoTimer = setInterval(refreshShowcase, 7500);
+    var autoTimer = setInterval(function () {
+      if (!isHovered) refreshShowcase();
+    }, 6000);
+
+    if (showcase) {
+      showcase.addEventListener("mouseenter", function () { isHovered = true; });
+      showcase.addEventListener("mouseleave", function () { isHovered = false; });
+      showcase.addEventListener("focusin", function () { isHovered = true; });
+      showcase.addEventListener("focusout", function (event) {
+        if (!showcase.contains(event.relatedTarget)) isHovered = false;
+      });
+    }
 
     if (shuffleBtn) {
       shuffleBtn.addEventListener("click", function () {
         clearInterval(autoTimer);
         refreshShowcase();
-        autoTimer = setInterval(refreshShowcase, 7500);
+        autoTimer = setInterval(function () {
+          if (!isHovered) refreshShowcase();
+        }, 6000);
       });
     }
   }
