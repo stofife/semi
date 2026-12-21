@@ -54,43 +54,35 @@
           </ul>
         </nav>
 
-        <div class="lang-switch" id="lang-switch">
-          <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Language switch">
-            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-            <span class="lang-current" id="lang-current">SK</span>
-            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" data-lang="sk" class="lang-flag-btn active" aria-label="Slovenčina" title="Slovenčina" aria-pressed="true">
+            <svg class="lang-flag-svg" viewBox="0 0 28 20" aria-hidden="true">
+              <rect width="28" height="20" fill="#ffffff"/>
+              <rect y="6.67" width="28" height="6.67" fill="#0b4ea2"/>
+              <rect y="13.33" width="28" height="6.67" fill="#ee1c25"/>
+              <path d="M5.5 4.2 H12.5 V10.2 C12.5 13.5 9 15.6 9 15.6 C9 15.6 5.5 13.5 5.5 10.2 Z" fill="#ee1c25" stroke="#ffffff" stroke-width="0.9"/>
+              <path d="M9 5.6 V12.3 M7.2 7.4 H10.8 M6.8 9.6 H11.2" stroke="#ffffff" stroke-width="1.15" stroke-linecap="square"/>
+              <path d="M6.2 12.6 Q7.6 11.4 9 12.1 Q10.4 11.4 11.8 12.6 Q10.5 14.5 9 15.1 Q7.5 14.5 6.2 12.6 Z" fill="#0b4ea2"/>
             </svg>
           </button>
-          <div class="lang-menu" id="lang-menu" role="menu" aria-label="Select language">
-            <button type="button" role="menuitemradio" aria-checked="true" data-lang="sk" data-code="SK" class="lang-option active">
-              <span class="lang-code-badge">SK</span>
-              <span class="lang-name">Slovenčina</span>
-              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </button>
-            <!-- Czech option kept in code for future use:
-            <button type="button" role="menuitemradio" aria-checked="false" data-lang="cs" data-code="CZ" class="lang-option">
-              <span class="lang-code-badge">CZ</span>
-              <span class="lang-name">Čeština</span>
-              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </button>
-            -->
-            <button type="button" role="menuitemradio" aria-checked="false" data-lang="en" data-code="EN" class="lang-option">
-              <span class="lang-code-badge">EN</span>
-              <span class="lang-name">English</span>
-              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </button>
-          </div>
+          <!-- Czech option kept in code for future use:
+          <button type="button" data-lang="cs" class="lang-flag-btn" aria-label="Čeština" title="Čeština" aria-pressed="false">
+            <svg class="lang-flag-svg" viewBox="0 0 28 20" aria-hidden="true">
+              <rect width="28" height="10" fill="#ffffff"/>
+              <rect y="10" width="28" height="10" fill="#d7141a"/>
+              <polygon points="0,0 14,10 0,20" fill="#11457e"/>
+            </svg>
+          </button>
+          -->
+          <button type="button" data-lang="en" class="lang-flag-btn" aria-label="English" title="English" aria-pressed="false">
+            <svg class="lang-flag-svg" viewBox="0 0 28 20" aria-hidden="true">
+              <rect width="28" height="20" fill="#012169"/>
+              <path d="M0 0 L28 20 M28 0 L0 20" stroke="#ffffff" stroke-width="4"/>
+              <path d="M0 0 L28 20 M28 0 L0 20" stroke="#c8102e" stroke-width="2"/>
+              <path d="M14 0 V20 M0 10 H28" stroke="#ffffff" stroke-width="6"/>
+              <path d="M14 0 V20 M0 10 H28" stroke="#c8102e" stroke-width="3.6"/>
+            </svg>
+          </button>
         </div>
       </div>
     </header>
