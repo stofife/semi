@@ -495,7 +495,7 @@ nav ul li a:focus-visible::after {
 }
 
 .hero-subtitle {
-  margin: 0 0 30px;
+  margin: 0;
   font-size: 1.08rem;
   color: rgba(232, 241, 255, 0.9);
   max-width: 680px;

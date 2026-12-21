@@ -25,9 +25,9 @@
       en: "Abrasive Blasting, Extraction & Coating — Complete Solutions"
     },
     "hero.subtitle": {
-      sk: "Mobilné tlakové kotly, špičkové trysky Flo-Blast™, ochranné masky, uhlíkové filtre a kompletné otryskávacie haly od renomovaných európskych výrobcov.",
-      cs: "Mobilní tlakové kotle, špičkové trysky Flo-Blast™, ochranné masky, uhlíkové filtry a kompletní otryskávací haly od renomovaných evropských výrobců.",
-      en: "Mobile blast pots, precision Flo-Blast™ nozzles, protective helmets, carbon air filters, and turnkey blast rooms from leading European manufacturers."
+      sk: "Mobilné pieskovačky, trysky, ochranné masky a overaly, uhlíkové filtre, ochranné masky Nova a Apollo, otryskávacie hadice Semperit, Sanblast.",
+      cs: "Mobilní pískovačky, trysky, ochranné masky a overaly, uhlíkové filtry, ochranné masky Nova a Apollo, otryskávací hadice Semperit, Sanblast.",
+      en: "Mobile sandblasting machines, nozzles, protective masks and coveralls, carbon air filters, Nova and Apollo protective helmets, Semperit and Sanblast blasting hoses."
     },
     "hero.cta_products": { sk: "Prezrieť produkty", cs: "Prohlédnout produkty", en: "Explore Products" },
     "hero.cta_catalogue": { sk: "Katalóg Flo-Blast™ 2026", cs: "Katalog Flo-Blast™ 2026", en: "Flo-Blast™ 2026 Catalogue" },
