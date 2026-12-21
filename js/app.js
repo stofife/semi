@@ -42,7 +42,7 @@
     "banner.abrazivo_sub": { sk: "Flo-Blast™ Venturi, uhlové, valcové, B₄C", cs: "Flo-Blast™ Venturi, úhlové, válcové, B₄C", en: "Flo-Blast™ Venturi, angled, straight bore, B₄C" },
     "banner.masky": { sk: "Ochranné masky a overaly", cs: "Ochranné masky a overaly", en: "Protective Masks & Coveralls" },
     "banner.masky_sub": { sk: "Masky Panorama/Nova, filtre, koža", cs: "Masky Panorama/Nova, filtry, kůže", en: "Panorama/Nova helmets, filters, leather" },
-    "banner.wip": { sk: "WIP", cs: "WIP", en: "WIP" },
+    "banner.wip": { sk: "Abrazívo", cs: "Abrazivo", en: "Abrasives" },
 
     "onas.badge": { sk: "O spoločnosti SEMI / Semi s.r.o.", cs: "O společnosti SEMI / Semi s.r.o.", en: "About SEMI / Semi s.r.o." },
     "onas.heading": { sk: "Kvalitná technika a náhradné diely pre zníženie vašich výrobných nákladov", cs: "Kvalitní technika a náhradní díly pro snížení vašich výrobních nákladů", en: "Reliable Blasting Equipment & Spares Built to Lower Operating Costs" },

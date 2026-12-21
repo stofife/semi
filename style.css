@@ -618,6 +618,10 @@ nav ul li a:focus-visible::after {
   background-position: center top;
 }
 
+.banner-polozka:last-child {
+  border-right: none;
+}
+
 .banner-wip {
   background-color: #111111;
   background-image:
@@ -628,7 +632,6 @@ nav ul li a:focus-visible::after {
   background-size: 48px 48px;
   background-position: 0 0, 0 24px, 24px -24px, -24px 0;
   background-repeat: repeat;
-  border-right: none;
   cursor: default;
 }
 
@@ -2120,9 +2123,9 @@ footer {
     height: 220px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   }
-  .banner-wip {
+  .banner-polozka:last-child {
     grid-column: 1 / -1;
-    height: 150px;
+    height: 180px;
   }
   .about-grid {
     grid-template-columns: 1fr;
@@ -2199,9 +2202,9 @@ footer {
   .banner-polozka:nth-child(2n) {
     border-right: none;
   }
-  .banner-wip {
+  .banner-polozka:last-child {
     grid-column: 1 / -1;
-    height: 120px;
+    height: 145px;
   }
   .banner-label {
     padding-right: 0;
