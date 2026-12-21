@@ -33,6 +33,8 @@
     "hero.cta_products": { sk: "Prezrieť produkty", cs: "Prohlédnout produkty", en: "Explore Products" },
     "hero.cta_catalogue": { sk: "Katalóg Flo-Blast™ 2026", cs: "Katalog Flo-Blast™ 2026", en: "Flo-Blast™ 2026 Catalogue" },
     "hero.cta_quote": { sk: "Nezáväzný dopyt", cs: "Nezávazná poptávka", en: "Request a Quote" },
+    "hero.showcase_title": { sk: "Výber z ponuky", cs: "Výběr z nabídky", en: "Featured Products" },
+    "hero.showcase_shuffle": { sk: "Zobraziť iné produkty", cs: "Zobrazit jiné produkty", en: "Show other products" },
 
     "banner.zariadenia": { sk: "Pieskovačky a náhradné diely", cs: "Pískovačky a náhradní díly", en: "Sandblasters & Spare Parts" },
     "banner.zariadenia_sub": { sk: "Kotly Pilot, ventily, trysky Flo-Blast™", cs: "Kotle Pilot, ventily, trysky Flo-Blast™", en: "Pilot pots, valves, Flo-Blast™ nozzles" },
@@ -204,6 +206,7 @@
     lang: localStorage.getItem("semiLang") || "sk",
     category: "all",
     activeBannerCategory: null,
+    heroShowcaseIds: [],
     search: "",
     inquiryItems: [], // { key, code, label, qty }
     selectedInterests: new Set(),
@@ -844,6 +847,75 @@
     });
   }
 
+  /* ==================== HERO RANDOM PRODUCT SHOWCASE ==================== */
+  function pickRandomHeroProducts(count) {
+    var pool = (DATA && DATA.products) ? DATA.products.slice() : [];
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+    return pool.slice(0, count || 4);
+  }
+
+  function renderHeroShowcase() {
+    var grid = document.getElementById("hero-showcase-grid");
+    if (!grid || !DATA || !DATA.products) return;
+
+    if (!state.heroShowcaseIds || state.heroShowcaseIds.length === 0) {
+      state.heroShowcaseIds = pickRandomHeroProducts(4).map(function (p) { return p.id; });
+    }
+
+    var items = state.heroShowcaseIds
+      .map(function (id) { return DATA.products.find(function (p) { return p.id === id; }); })
+      .filter(Boolean);
+
+    grid.innerHTML = items.map(function (p) {
+      var pName = loc(p.name);
+      return (
+        '<button type="button" class="hero-mini-card" data-id="' + escapeHtml(p.id) + '">' +
+          '<span class="hero-mini-media">' +
+            '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(pName) + '">' +
+          "</span>" +
+          '<span class="hero-mini-title">' + escapeHtml(pName) + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    grid.querySelectorAll(".hero-mini-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        var prod = DATA.products.find(function (p) { return p.id === card.getAttribute("data-id"); });
+        if (prod) openProductModal(prod);
+      });
+    });
+  }
+
+  function initHeroShowcase() {
+    var grid = document.getElementById("hero-showcase-grid");
+    var shuffleBtn = document.getElementById("hero-showcase-shuffle");
+    if (!grid) return;
+
+    function refreshShowcase() {
+      grid.classList.add("fading");
+      setTimeout(function () {
+        state.heroShowcaseIds = pickRandomHeroProducts(4).map(function (p) { return p.id; });
+        renderHeroShowcase();
+        grid.classList.remove("fading");
+      }, 180);
+    }
+
+    var autoTimer = setInterval(refreshShowcase, 7500);
+
+    if (shuffleBtn) {
+      shuffleBtn.addEventListener("click", function () {
+        clearInterval(autoTimer);
+        refreshShowcase();
+        autoTimer = setInterval(refreshShowcase, 7500);
+      });
+    }
+  }
+
   /* ==================== APPLY LANGUAGE ==================== */
   function applyLanguage() {
     document.documentElement.setAttribute("lang", state.lang);
@@ -875,6 +947,7 @@
 
     renderCategoryTabs();
     renderProducts();
+    renderHeroShowcase();
     renderCatalogueExtras();
     renderInterestChips();
     renderInquiryCart();
@@ -1192,6 +1265,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initNavigation();
+    initHeroShowcase();
     initSlideshow();
     initHeroCategoryLinks();
     initModals();

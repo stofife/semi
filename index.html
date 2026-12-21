@@ -97,12 +97,28 @@
     <!-- ==================== HERO ==================== -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <span class="hero-eyebrow" data-i18n="hero.eyebrow">Profesionálna technika pre povrchovú úpravu</span>
-        <h1 data-i18n="hero.title">Otryskávanie, odsávanie, lakovanie - všetko, čo potrebujete</h1>
-        <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Mobilné pieskovačky, trysky, ochranné masky a overaly, uhlíkové filtre, ochranné masky Nova a Apollo, otryskávacie hadice Semperit, Sanblast a kompletné otryskávacie haly európskych a svetových výrobcov.
-        </p>
+      <div class="container hero-layout">
+        <aside class="hero-showcase" aria-label="Výber produktov">
+          <div class="hero-showcase-bar">
+            <span class="hero-showcase-label" data-i18n="hero.showcase_title">Výber z ponuky</span>
+            <button type="button" id="hero-showcase-shuffle" class="hero-showcase-shuffle" data-i18n-aria="hero.showcase_shuffle" aria-label="Zobraziť iné produkty" title="Zobraziť iné produkty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="hero-showcase-grid" class="hero-showcase-grid"></div>
+        </aside>
+
+        <div class="hero-content">
+          <span class="hero-eyebrow" data-i18n="hero.eyebrow">Profesionálna technika pre povrchovú úpravu</span>
+          <h1 data-i18n="hero.title">Otryskávanie, odsávanie, lakovanie - všetko, čo potrebujete</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Mobilné pieskovačky, trysky, ochranné masky a overaly, uhlíkové filtre, ochranné masky Nova a Apollo, otryskávacie hadice Semperit, Sanblast a kompletné otryskávacie haly európskych a svetových výrobcov.
+          </p>
+        </div>
       </div>
     </section>
 
