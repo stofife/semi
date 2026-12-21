@@ -204,6 +204,9 @@ header {
 }
 
 .header-contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   text-decoration: none;
   transition: color 0.18s ease;
 }
@@ -214,7 +217,14 @@ header {
   text-decoration: underline;
 }
 
-.header-contacts span {
+.header-contact-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--cyan-500);
+  flex-shrink: 0;
+}
+
+.header-contact-sep {
   color: var(--slate-500);
   opacity: 0.65;
 }
