@@ -555,7 +555,7 @@ nav ul li a:focus-visible::after {
 }
 
 .banner-zariadenia {
-  background-image: url("img/odevy.jpg");
+  background-image: url("img/banner-zariadenia-white.jpg");
   background-position: center top;
 }
 
