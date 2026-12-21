@@ -84,14 +84,14 @@
     "produkty.col_desc": { sk: "Popis / Špecifikácia", cs: "Popis / Specifikace", en: "Description / Spec" },
     "produkty.col_action": { sk: "Dopyt", cs: "Poptávka", en: "Quote" },
 
-    "katalogy.badge": { sk: "Katalóg SEMI s.r.o.", cs: "Katalog SEMI s.r.o.", en: "SEMI s.r.o. Catalogue" },
-    "katalogy.heading": { sk: "Katalóg trysiek SEMI s.r.o.", cs: "Katalog trysek SEMI s.r.o.", en: "SEMI s.r.o. Nozzle Catalogue" },
+    "katalogy.badge": { sk: "Katalóg SEMITech s.r.o.", cs: "Katalog SEMITech s.r.o.", en: "SEMITech s.r.o. Catalogue" },
+    "katalogy.heading": { sk: "Katalóg trysiek SEMITech s.r.o.", cs: "Katalog trysek SEMITech s.r.o.", en: "SEMITech s.r.o. Nozzle Catalogue" },
     "katalogy.sub": {
-      sk: "Kompletný technický katalóg trysiek SEMI s.r.o. priamo na prezretie alebo stiahnutie. Preskúmajte všetky rady trysiek, porovnanie materiálov a tabuľku spotreby vzduchu.",
-      cs: "Kompletní technický katalog trysek SEMI s.r.o. přímo k prohlédnutí nebo stažení. Prozkoumejte všechny řady trysek, srovnání materiálů a tabulku spotřeby vzduchu.",
-      en: "Browse or download the SEMI s.r.o. technical nozzle catalogue. Compare liner materials, inspect every nozzle series, and check compressed-air requirements."
+      sk: "Kompletný technický katalóg trysiek SEMITech s.r.o. priamo na prezretie alebo stiahnutie. Preskúmajte všetky rady trysiek, porovnanie materiálov a tabuľku spotreby vzduchu.",
+      cs: "Kompletní technický katalog trysek SEMITech s.r.o. přímo k prohlédnutí nebo stažení. Prozkoumejte všechny řady trysek, srovnání materiálů a tabulku spotřeby vzduchu.",
+      en: "Browse or download the SEMITech s.r.o. technical nozzle catalogue. Compare liner materials, inspect every nozzle series, and check compressed-air requirements."
     },
-    "katalogy.card_title": { sk: "SEMI s.r.o. — Katalóg trysiek", cs: "SEMI s.r.o. — Katalog trysek", en: "SEMI s.r.o. — Nozzle Catalogue" },
+    "katalogy.card_title": { sk: "SEMITech s.r.o. — Katalóg trysiek", cs: "SEMITech s.r.o. — Katalog trysek", en: "SEMITech s.r.o. — Nozzle Catalogue" },
     "katalogy.card_meta": { sk: "PDF • Všetky rozmery a objednávacie kódy", cs: "PDF • Všechny rozměry a objednací kódy", en: "PDF • Complete dimensions & part numbers" },
     "katalogy.card_desc": {
       sk: "Obsahuje kompletné špecifikácie Venturi, uhlových, valcových, Short Venturi, XL Performance 350, Double Venturi, Stick-Up, Water Induction, vnútorných potrubných, 360° a Banana trysiek vrátane karbidových dielov a tesnení.",
