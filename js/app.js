@@ -54,7 +54,7 @@
     "onas.stat1_val": { sk: "12 bar", cs: "12 bar", en: "12 bar" },
     "onas.stat1_lbl": { sk: "Pracovný tlak kotlov Pilot", cs: "Pracovní tlak kotlů Pilot", en: "Pilot vessel working pressure" },
     "onas.stat2_val": { sk: "48 str.", cs: "48 str.", en: "48 pp." },
-    "onas.stat2_lbl": { sk: "Katalóg trysiek Flo-Blast™ 2026", cs: "Katalog trysek Flo-Blast™ 2026", en: "Flo-Blast™ 2026 Nozzle Catalogue" },
+    "onas.stat2_lbl": { sk: "Katalóg trysiek SEMI s.r.o.", cs: "Katalog trysek SEMI s.r.o.", en: "SEMI s.r.o. Nozzle Catalogue" },
     "onas.stat3_val": { sk: "SK / CZ / EU", cs: "SK / CZ / EU", en: "SK / CZ / EU" },
     "onas.stat3_lbl": { sk: "Technická podpora a dodávky", cs: "Technická podpora a dodávky", en: "Technical support & delivery" },
 
@@ -84,22 +84,22 @@
     "produkty.col_desc": { sk: "Popis / Špecifikácia", cs: "Popis / Specifikace", en: "Description / Spec" },
     "produkty.col_action": { sk: "Dopyt", cs: "Poptávka", en: "Quote" },
 
-    "katalogy.badge": { sk: "Oficiálne katalógy 2026", cs: "Oficiální katalogy 2026", en: "Official 2026 Catalogues" },
-    "katalogy.heading": { sk: "Katalóg trysiek Flo-Blast™ 2026", cs: "Katalog trysek Flo-Blast™ 2026", en: "Flo-Blast™ Nozzle Engineering 2026 Catalogue" },
+    "katalogy.badge": { sk: "Katalóg SEMI s.r.o.", cs: "Katalog SEMI s.r.o.", en: "SEMI s.r.o. Catalogue" },
+    "katalogy.heading": { sk: "Katalóg trysiek SEMI s.r.o.", cs: "Katalog trysek SEMI s.r.o.", en: "SEMI s.r.o. Nozzle Catalogue" },
     "katalogy.sub": {
-      sk: "Kompletný 48-stranový technický katalóg britského výrobcu Flo-Blast™ priamo na prezretie alebo stiahnutie. Preskúmajte všetky rady trysiek, porovnanie materiálov a tabuľku spotreby vzduchu.",
-      cs: "Kompletní 48stránkový technický katalog britského výrobce Flo-Blast™ přímo k prohlédnutí nebo stažení. Prozkoumejte všechny řady trysek, srovnání materiálů a tabulku spotřeby vzduchu.",
-      en: "Browse or download the full 48-page Flo-Blast™ Nozzle Engineering 2026 technical catalogue. Compare liner materials, inspect every nozzle series, and check compressed-air requirements."
+      sk: "Kompletný technický katalóg trysiek SEMI s.r.o. priamo na prezretie alebo stiahnutie. Preskúmajte všetky rady trysiek, porovnanie materiálov a tabuľku spotreby vzduchu.",
+      cs: "Kompletní technický katalog trysek SEMI s.r.o. přímo k prohlédnutí nebo stažení. Prozkoumejte všechny řady trysek, srovnání materiálů a tabulku spotřeby vzduchu.",
+      en: "Browse or download the SEMI s.r.o. technical nozzle catalogue. Compare liner materials, inspect every nozzle series, and check compressed-air requirements."
     },
-    "katalogy.card_title": { sk: "Flo-Blast™ Nozzle Engineering — Katalóg 2026 (HD)", cs: "Flo-Blast™ Nozzle Engineering — Katalog 2026 (HD)", en: "Flo-Blast™ Nozzle Engineering — 2026 Catalogue (HD)" },
-    "katalogy.card_meta": { sk: "PDF • 48 strán (27 dvojstrán) • Všetky rozmery a objednávacie kódy", cs: "PDF • 48 stran (27 dvoustran) • Všechny rozměry a objednací kódy", en: "PDF • 48 pages (27 spreads) • Complete dimensions & part numbers" },
+    "katalogy.card_title": { sk: "SEMI s.r.o. — Katalóg trysiek", cs: "SEMI s.r.o. — Katalog trysek", en: "SEMI s.r.o. — Nozzle Catalogue" },
+    "katalogy.card_meta": { sk: "PDF • Všetky rozmery a objednávacie kódy", cs: "PDF • Všechny rozměry a objednací kódy", en: "PDF • Complete dimensions & part numbers" },
     "katalogy.card_desc": {
       sk: "Obsahuje kompletné špecifikácie Venturi, uhlových, valcových, Short Venturi, XL Performance 350, Double Venturi, Stick-Up, Water Induction, vnútorných potrubných, 360° a Banana trysiek vrátane karbidových dielov a tesnení.",
       cs: "Obsahuje kompletní specifikace Venturi, úhlových, válcových, Short Venturi, XL Performance 350, Double Venturi, Stick-Up, Water Induction, vnitřních potrubních, 360° a Banana trysek včetně karbidových dílů a těsnění.",
       en: "Full technical tables for Venturi, Angled, Straight Bore, Short Venturi, XL Performance 350, Double Venturi, Stick-Up, Water Induction, Internal Pipe, 360°, and Banana nozzles plus carbide spares and rubber gaskets."
     },
     "katalogy.open_pdf": { sk: "Otvoriť katalóg online", cs: "Otevřít katalog online", en: "View Catalogue Online" },
-    "katalogy.download_pdf": { sk: "Stiahnuť PDF (10 MB)", cs: "Stáhnout PDF (10 MB)", en: "Download PDF (10 MB)" },
+    "katalogy.download_pdf": { sk: "Stiahnuť PDF", cs: "Stáhnout PDF", en: "Download PDF" },
     "katalogy.toc_heading": { sk: "Obsah katalógu — kliknite pre otvorenie kapitoly", cs: "Obsah katalogu — klikněte pro otevření kapitoly", en: "Catalogue Contents — Click to Open Section" },
     "katalogy.materials_heading": { sk: "Výber materiálu vložky trysky (str. 3–5)", cs: "Výběr materiálu vložky trysky (str. 3–5)", en: "Nozzle Liner Material Selection Guide (pp. 3–5)" },
     "katalogy.mat_tc_title": { sk: "Tungsten Carbide (TC)", cs: "Tungsten Carbide (TC)", en: "Tungsten Carbide (TC)" },
@@ -132,9 +132,9 @@
     "katalogy.air_col_power": { sk: "Príkon kompresora", cs: "Příkon kompresoru", en: "Compressor Power" },
     "katalogy.air_col_abr": { sk: "Spotreba abrazíva", cs: "Spotřeba abraziva", en: "Abrasive Rate" },
     "katalogy.price_note": {
-      sk: "Aktuálne ceny v EUR / CZK a množstevné zľavy na trysky Flo-Blast™ vám radi pripravíme na základe vášho dopytu.",
-      cs: "Aktuální ceny v EUR / CZK a množstevní slevy na trysky Flo-Blast™ vám rádi připravíme na základě vaší poptávky.",
-      en: "Current EUR / CZK pricing and volume discounts for Flo-Blast™ nozzles are provided promptly upon request."
+      sk: "Aktuálne ceny v EUR / CZK a množstevné zľavy na trysky vám radi pripravíme na základe vášho dopytu.",
+      cs: "Aktuální ceny v EUR / CZK a množstevní slevy na trysky vám rádi připravíme na základě vaší poptávky.",
+      en: "Current EUR / CZK pricing and volume discounts for nozzles are provided promptly upon request."
     },
 
     "galeria.badge": { sk: "Z našej ponuky", cs: "Z naší nabídky", en: "Equipment Showcase" },
