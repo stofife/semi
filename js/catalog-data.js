@@ -794,14 +794,13 @@ window.SEMITECH_DATA = (function () {
   ];
 
   var interestOptions = [
-    { id: "equipment", label: { sk: "Otryskávacie zariadenia a kotly", cs: "Otryskávací zařízení a kotle", en: "Blasting equipment & pots" } },
-    { id: "nozzles", label: { sk: "Trysky Flo-Blast™", cs: "Trysky Flo-Blast™", en: "Flo-Blast™ nozzles" } },
-    { id: "masks", label: { sk: "Ochranné masky a klíma", cs: "Ochranné masky a klima", en: "Protective masks & climate" } },
-    { id: "filters", label: { sk: "Uhlíkové filtre a odevy", cs: "Uhlíkové filtry a oděvy", en: "Carbon filters & leather PPE" } },
-    { id: "hoses", label: { sk: "Hadice, spojky a ventily", cs: "Hadice, spojky a ventily", en: "Hoses, couplings & valves" } },
-    { id: "halls", label: { sk: "Otryskávacie haly a kabínky", cs: "Otryskávací haly a kabiny", en: "Blasting halls & cabins" } },
-    { id: "abrasives", label: { sk: "Abrazívne materiály", cs: "Abrazivní materiály", en: "Abrasive media" } },
-    { id: "services", label: { sk: "Zákazkové pieskovacie práce", cs: "Zakázkové pískovací práce", en: "Contract blasting services" } }
+    { id: "equipment", label: { sk: "Pieskovačky a náhradné diely", cs: "Pískovačky a náhradní díly", en: "Sandblasters & Spare Parts" } },
+    { id: "nozzles", label: { sk: "Trysky", cs: "Trysky", en: "Nozzles" } },
+    { id: "masks", label: { sk: "Ochranné masky a overaly", cs: "Ochranné masky a overaly", en: "Protective Masks & Coveralls" } },
+    { id: "abrasives", label: { sk: "Abrazívo", cs: "Abrazivo", en: "Abrasives" } },
+    { id: "halls", label: { sk: "Otryskávacie haly a kabínky", cs: "Otryskávací haly a kabiny", en: "Blasting Halls & Cabins" } },
+    { id: "filters", label: { sk: "Uhlíkové filtre", cs: "Uhlíkové filtry", en: "Carbon filters" } },
+    { id: "hoses", label: { sk: "Hadice, spojky a ventily", cs: "Hadice, spojky a ventily", en: "Hoses, couplings & valves" } }
   ];
 
   return {
