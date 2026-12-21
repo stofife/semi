@@ -25,9 +25,9 @@
       en: "Abrasive Blasting, Extraction & Coating — Complete Solutions"
     },
     "hero.subtitle": {
-      sk: "Mobilné pieskovačky, trysky, ochranné masky a overaly, uhlíkové filtre, ochranné masky Nova a Apollo, otryskávacie hadice Semperit, Sanblast.",
-      cs: "Mobilní pískovačky, trysky, ochranné masky a overaly, uhlíkové filtry, ochranné masky Nova a Apollo, otryskávací hadice Semperit, Sanblast.",
-      en: "Mobile sandblasting machines, nozzles, protective masks and coveralls, carbon air filters, Nova and Apollo protective helmets, Semperit and Sanblast blasting hoses."
+      sk: "Mobilné pieskovačky, trysky, ochranné masky a overaly, uhlíkové filtre, ochranné masky Nova a Apollo, otryskávacie hadice Semperit, Sanblast a kompletné otryskávacie haly európskych a svetových výrobcov.",
+      cs: "Mobilní pískovačky, trysky, ochranné masky a overaly, uhlíkové filtry, ochranné masky Nova a Apollo, otryskávací hadice Semperit, Sanblast a kompletní otryskávací haly evropských a světových výrobců.",
+      en: "Mobile sandblasting machines, nozzles, protective masks and coveralls, carbon air filters, Nova and Apollo protective helmets, Semperit and Sanblast blasting hoses, and turnkey blast rooms from European and global manufacturers."
     },
     "hero.cta_products": { sk: "Prezrieť produkty", cs: "Prohlédnout produkty", en: "Explore Products" },
     "hero.cta_catalogue": { sk: "Katalóg Flo-Blast™ 2026", cs: "Katalog Flo-Blast™ 2026", en: "Flo-Blast™ 2026 Catalogue" },
