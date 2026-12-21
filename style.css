@@ -615,6 +615,7 @@ nav ul li a:focus-visible::after {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding-right: 40px;
   transition: transform 0.25s ease;
 }
 
@@ -623,9 +624,9 @@ nav ul li a:focus-visible::after {
 }
 
 .banner-label strong {
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .banner-label small {
@@ -2171,8 +2172,11 @@ footer {
   .banner-polozka:nth-child(2n) {
     border-right: none;
   }
+  .banner-label {
+    padding-right: 0;
+  }
   .banner-label strong {
-    font-size: 0.95rem;
+    font-size: 1.12rem;
   }
   .banner-label small {
     font-size: 0.74rem;
