@@ -35,6 +35,10 @@
     "hero.cta_quote": { sk: "Nezáväzný dopyt", cs: "Nezávazná poptávka", en: "Request a Quote" },
     "hero.showcase_title": { sk: "Výber z ponuky", cs: "Výběr z nabídky", en: "Featured Products" },
     "hero.showcase_shuffle": { sk: "Zobraziť iné produkty", cs: "Zobrazit jiné produkty", en: "Show other products" },
+    "hero.promo_title": { sk: "Akcie", cs: "Akce", en: "Special Offers" },
+    "hero.promo_masks_title": { sk: "15% zľava na masky", cs: "15% sleva na masky", en: "15% off protective masks" },
+    "hero.promo_masks_desc": { sk: "Panorama, NOVA, Aspect, Apollo — časovo obmedzená ponuka", cs: "Panorama, NOVA, Aspect, Apollo — časově omezená nabídka", en: "Panorama, NOVA, Aspect, Apollo — limited-time offer" },
+    "hero.promo_cta": { sk: "Využiť zľavu →", cs: "Využít slevu →", en: "Claim offer →" },
 
     "banner.zariadenia": { sk: "Pieskovačky a náhradné diely", cs: "Pískovačky a náhradní díly", en: "Sandblasters & Spare Parts" },
     "banner.zariadenia_sub": { sk: "Kotly Pilot, ventily, trysky Flo-Blast™", cs: "Kotle Pilot, ventily, trysky Flo-Blast™", en: "Pilot pots, valves, Flo-Blast™ nozzles" },
@@ -202,8 +206,9 @@
     "footer.rights": { sk: "Všetky práva vyhradené.", cs: "Všechna práva vyhrazena.", en: "All rights reserved." }
   };
 
+  var savedLang = localStorage.getItem("semiLang") || "sk";
   var state = {
-    lang: localStorage.getItem("semiLang") || "sk",
+    lang: savedLang === "cs" ? "sk" : savedLang,
     category: "all",
     activeBannerCategory: null,
     heroShowcaseIds: [],
@@ -936,6 +941,19 @@
         autoTimer = setInterval(function () {
           if (!isHovered) refreshShowcase();
         }, 6000);
+      });
+    }
+
+    var promoCard = document.getElementById("hero-promo-card");
+    if (promoCard) {
+      promoCard.addEventListener("click", function () {
+        state.selectedInterests.add("masks");
+        renderInterestChips();
+        var prodInput = document.getElementById("produkt");
+        if (prodInput && !prodInput.value.trim()) {
+          prodInput.value = t("hero.promo_masks_title");
+        }
+        scrollToPageTarget("#formular");
       });
     }
   }
