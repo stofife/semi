@@ -491,7 +491,7 @@ nav ul li a:focus-visible::after {
 
 .hero h1 {
   margin: 0 0 18px;
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-size: clamp(1.6rem, 3.36vw, 2.6rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -2100,7 +2100,7 @@ footer {
     margin-bottom: 14px;
   }
   .hero h1 {
-    font-size: clamp(1.65rem, 7vw, 2.2rem);
+    font-size: clamp(1.32rem, 5.6vw, 1.76rem);
     margin-bottom: 14px;
   }
   .hero-subtitle {
