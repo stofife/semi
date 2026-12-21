@@ -247,12 +247,13 @@
   }
 
   /* ==================== INQUIRY CART ==================== */
-  function addInquiryItem(key, code, label) {
+  function addInquiryItem(key, code, label, image) {
     var existing = state.inquiryItems.find(function (it) { return it.key === key; });
     if (existing) {
       existing.qty += 1;
+      if (!existing.image && image) existing.image = image;
     } else {
-      state.inquiryItems.push({ key: key, code: code, label: label, qty: 1 });
+      state.inquiryItems.push({ key: key, code: code, label: label, image: image || "", qty: 1 });
     }
     renderInquiryCart();
     renderProducts();
@@ -298,8 +299,11 @@
       return (
         '<div class="selected-item" data-key="' + escapeHtml(it.key) + '">' +
           '<div class="selected-item-info">' +
-            (it.code ? '<span class="code-pill">' + escapeHtml(it.code) + "</span>" : "") +
-            '<span class="selected-item-name">' + escapeHtml(it.label) + "</span>" +
+            (it.image ? '<span class="selected-item-thumb"><img src="' + escapeHtml(it.image) + '" alt="' + escapeHtml(it.label) + '"></span>' : "") +
+            '<div class="selected-item-text">' +
+              (it.code ? '<span class="code-pill">' + escapeHtml(it.code) + "</span>" : "") +
+              '<span class="selected-item-name">' + escapeHtml(it.label) + "</span>" +
+            "</div>" +
           "</div>" +
           '<div class="selected-item-controls">' +
             '<button type="button" class="qty-btn" data-action="dec" aria-label="-">−</button>' +
@@ -418,7 +422,7 @@
     grid.querySelectorAll(".btn-add").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var prod = DATA.products.find(function (p) { return p.id === btn.getAttribute("data-id"); });
-        if (prod) addInquiryItem("prod:" + prod.id, prod.variants[0] ? prod.variants[0].code : "", loc(prod.name));
+        if (prod) addInquiryItem("prod:" + prod.id, prod.variants[0] ? prod.variants[0].code : "", loc(prod.name), prod.image);
       });
     });
   }
@@ -555,14 +559,14 @@
       btn.addEventListener("click", function () {
         var idx = parseInt(btn.getAttribute("data-vidx"), 10);
         var v = prod.variants[idx];
-        if (v) addInquiryItem("var:" + prod.id + ":" + idx, v.code, loc(v.desc));
+        if (v) addInquiryItem("var:" + prod.id + ":" + idx, v.code, loc(v.desc), prod.image);
       });
     });
 
     var addWhole = document.getElementById("modal-add-whole");
     if (addWhole) {
       addWhole.addEventListener("click", function () {
-        addInquiryItem("prod:" + prod.id, prod.variants[0] ? prod.variants[0].code : "", loc(prod.name));
+        addInquiryItem("prod:" + prod.id, prod.variants[0] ? prod.variants[0].code : "", loc(prod.name), prod.image);
       });
     }
 
