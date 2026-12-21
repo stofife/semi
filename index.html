@@ -91,30 +91,57 @@
     <!-- ==================== 4 CATEGORY BANNER ==================== -->
     <section id="banner" aria-label="Kategórie produktov">
       <div class="banner-kategorie">
-        <button type="button" class="banner-polozka banner-zariadenia" data-target-cat="equipment">
+        <button type="button" class="banner-polozka banner-zariadenia" data-target-cat="equipment" aria-expanded="false">
           <span class="banner-label">
             <strong data-i18n="banner.zariadenia">Otryskávacie zariadenia</strong>
             <small data-i18n="banner.zariadenia_sub">Kotly Pilot, ventily, trysky Flo-Blast™</small>
           </span>
-        </button>
-        <button type="button" class="banner-polozka banner-abrazivo" data-target-cat="nozzles">
-          <span class="banner-label">
-            <strong data-i18n="banner.abrazivo">Abrazívo a trysky</strong>
-            <small data-i18n="banner.abrazivo_sub">Oceľová drť, korund, granát, trysky</small>
+          <span class="banner-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </span>
         </button>
-        <button type="button" class="banner-polozka banner-haly" data-target-cat="halls-abrasives">
+        <button type="button" class="banner-polozka banner-abrazivo" data-target-cat="nozzles" aria-expanded="false">
+          <span class="banner-label">
+            <strong data-i18n="banner.abrazivo">Trysky</strong>
+            <small data-i18n="banner.abrazivo_sub">Flo-Blast™ Venturi, uhlové, valcové, B₄C</small>
+          </span>
+          <span class="banner-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
+        </button>
+        <button type="button" class="banner-polozka banner-haly" data-target-cat="halls-abrasives" aria-expanded="false">
           <span class="banner-label">
             <strong data-i18n="banner.haly">Otryskávacie haly a kabínky</strong>
             <small data-i18n="banner.haly_sub">Projekty na kľúč a zákazkové tryskanie</small>
           </span>
+          <span class="banner-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
         </button>
-        <button type="button" class="banner-polozka banner-odevy" data-target-cat="masks">
+        <button type="button" class="banner-polozka banner-odevy" data-target-cat="masks" aria-expanded="false">
           <span class="banner-label">
             <strong data-i18n="banner.masky">Ochranné masky a odevy</strong>
             <small data-i18n="banner.masky_sub">Masky Panorama/Nova, filtre, koža</small>
           </span>
+          <span class="banner-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
         </button>
+      </div>
+
+      <div id="banner-drawer" class="banner-drawer" aria-hidden="true">
+        <div class="banner-drawer-inner">
+          <div class="container banner-drawer-content">
+            <div class="banner-drawer-bar">
+              <div class="banner-drawer-heading">
+                <h3 id="banner-drawer-title"></h3>
+                <span id="banner-drawer-count" class="banner-drawer-count"></span>
+              </div>
+              <button type="button" id="banner-drawer-close" class="banner-drawer-close" data-i18n-aria="modal.close" aria-label="Zavrieť">&times;</button>
+            </div>
+            <div id="banner-drawer-grid" class="product-grid"></div>
+          </div>
+        </div>
       </div>
     </section>
 

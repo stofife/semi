@@ -37,8 +37,8 @@
     "banner.zariadenia_sub": { sk: "Kotly Pilot, ventily, trysky Flo-Blast™", cs: "Kotle Pilot, ventily, trysky Flo-Blast™", en: "Pilot pots, valves, Flo-Blast™ nozzles" },
     "banner.haly": { sk: "Otryskávacie haly a kabínky", cs: "Otryskávací haly a kabiny", en: "Blasting Halls & Cabins" },
     "banner.haly_sub": { sk: "Projekty na kľúč a zákazkové tryskanie", cs: "Projekty na klíč a zakázkové tryskání", en: "Turnkey rooms & contract blasting" },
-    "banner.abrazivo": { sk: "Abrazívo a trysky", cs: "Abrazivo a trysky", en: "Abrasives & Nozzles" },
-    "banner.abrazivo_sub": { sk: "Oceľová drť, korund, granát, trysky", cs: "Ocelová drť, korund, granát, trysky", en: "Steel grit, corundum, garnet, nozzles" },
+    "banner.abrazivo": { sk: "Trysky", cs: "Trysky", en: "Nozzles" },
+    "banner.abrazivo_sub": { sk: "Flo-Blast™ Venturi, uhlové, valcové, B₄C", cs: "Flo-Blast™ Venturi, úhlové, válcové, B₄C", en: "Flo-Blast™ Venturi, angled, straight bore, B₄C" },
     "banner.masky": { sk: "Ochranné masky a odevy", cs: "Ochranné masky a oděvy", en: "Protective Masks & PPE" },
     "banner.masky_sub": { sk: "Masky Panorama/Nova, filtre, koža", cs: "Masky Panorama/Nova, filtry, kůže", en: "Panorama/Nova helmets, filters, leather" },
 
@@ -201,6 +201,7 @@
   var state = {
     lang: localStorage.getItem("semiLang") || "sk",
     category: "all",
+    activeBannerCategory: null,
     search: "",
     inquiryItems: [], // { key, code, label, qty }
     selectedInterests: new Set(),
@@ -355,10 +356,8 @@
     });
   }
 
-  function renderProducts() {
-    var grid = document.getElementById("product-grid");
+  function renderProductCardsInto(grid, list) {
     if (!grid) return;
-    var list = filterProducts();
 
     if (list.length === 0) {
       grid.innerHTML = '<div class="products-empty">' + escapeHtml(t("produkty.empty")) + "</div>";
@@ -417,6 +416,48 @@
         if (prod) addInquiryItem("prod:" + prod.id, prod.variants[0] ? prod.variants[0].code : "", loc(prod.name));
       });
     });
+  }
+
+  function renderProducts() {
+    var grid = document.getElementById("product-grid");
+    renderProductCardsInto(grid, filterProducts());
+    renderBannerDrawer();
+  }
+
+  function renderBannerDrawer() {
+    var drawer = document.getElementById("banner-drawer");
+    var titleEl = document.getElementById("banner-drawer-title");
+    var countEl = document.getElementById("banner-drawer-count");
+    var gridEl = document.getElementById("banner-drawer-grid");
+    if (!drawer || !gridEl) return;
+
+    var activeCat = state.activeBannerCategory;
+    document.querySelectorAll(".banner-polozka[data-target-cat]").forEach(function (card) {
+      var isMatch = activeCat && card.getAttribute("data-target-cat") === activeCat;
+      card.classList.toggle("active", Boolean(isMatch));
+      card.setAttribute("aria-expanded", isMatch ? "true" : "false");
+    });
+
+    if (!activeCat) {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      return;
+    }
+
+    var catMeta = DATA.categories.find(function (c) { return c.id === activeCat; });
+    var list = DATA.products.filter(function (p) { return p.category === activeCat; });
+
+    if (titleEl) {
+      var bannerCard = document.querySelector('.banner-polozka[data-target-cat="' + activeCat + '"] strong');
+      titleEl.textContent = bannerCard ? bannerCard.textContent : (catMeta ? loc(catMeta.label) : "");
+    }
+    if (countEl) {
+      countEl.textContent = list.length + " " + t("produkty.variants_count");
+    }
+
+    renderProductCardsInto(gridEl, list);
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
   }
 
   /* ==================== PRODUCT DETAIL MODAL ==================== */
@@ -1004,14 +1045,19 @@
     document.querySelectorAll(".banner-polozka[data-target-cat]").forEach(function (card) {
       card.addEventListener("click", function () {
         var targetCat = card.getAttribute("data-target-cat");
-        if (targetCat) {
-          state.category = targetCat;
-          renderCategoryTabs();
-          renderProducts();
-        }
-        scrollToPageTarget("#produkty");
+        if (!targetCat) return;
+        state.activeBannerCategory = state.activeBannerCategory === targetCat ? null : targetCat;
+        renderBannerDrawer();
       });
     });
+
+    var closeBtn = document.getElementById("banner-drawer-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        state.activeBannerCategory = null;
+        renderBannerDrawer();
+      });
+    }
   }
 
   function initModals() {
