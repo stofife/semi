@@ -44,7 +44,7 @@
     "banner.masky_sub": { sk: "Masky Panorama/Nova, filtre, koža", cs: "Masky Panorama/Nova, filtry, kůže", en: "Panorama/Nova helmets, filters, leather" },
     "banner.wip": { sk: "Abrazívo", cs: "Abrazivo", en: "Abrasives" },
 
-    "onas.badge": { sk: "O spoločnosti SEMI / Semi s.r.o.", cs: "O společnosti SEMI / Semi s.r.o.", en: "About SEMI / Semi s.r.o." },
+    "onas.badge": { sk: "O spoločnosti SEMI", cs: "O společnosti SEMI", en: "About SEMI" },
     "onas.heading": { sk: "Kvalitná technika a náhradné diely pre zníženie vašich výrobných nákladov", cs: "Kvalitní technika a náhradní díly pro snížení vašich výrobních nákladů", en: "Reliable Blasting Equipment & Spares Built to Lower Operating Costs" },
     "onas.text": {
       sk: "Firma Semi s.r.o. (SEMI) ponúka široký sortiment mobilných tlakových nádob pre otryskávanie, lakovacích strojov a zariadení pre metalizáciu. V našej ponuke nájdete kompresory, spojky, hadice a ostatný potrebný materiál pre úpravu stlačeného vzduchu. Zabezpečujeme kompletné vybavenie pre pieskovačov, ochranu dýchacích ciest a hlavy — uhlíkové filtre Clemco a masky Panorama či NOVA 2000 zabezpečujú najvyšší komfort a ochranu pracovníka. Otryskávacie tlakové nádoby, hadice, ochranné masky, špičkové trysky Flo-Blast™ a kožené overaly sú dodávané od renomovaných európskych výrobcov. Našou snahou je dodávať kvalitné náhradné diely v optimálnom pomere ceny k životnosti a pomáhať znižovať výrobné náklady.",
