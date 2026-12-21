@@ -797,8 +797,18 @@ footer[id] {
 }
 
 .section-inquiry {
-  background: linear-gradient(135deg, #1b3b75 0%, #2b59a8 60%, #1d4282 100%);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(0, 174, 239, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(245, 126, 32, 0.16) 0%, transparent 45%),
+    linear-gradient(135deg, #0b1d3d 0%, #00467a 52%, #0d2b57 100%);
   color: var(--white);
+}
+
+.section-inquiry .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section-header {
@@ -1401,60 +1411,96 @@ footer[id] {
 /* ==================== INQUIRY FORM ==================== */
 .inquiry-grid {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: 370px 1fr;
   gap: 32px;
   align-items: start;
 }
 
 .contact-panel {
-  background: rgba(9, 22, 46, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  position: relative;
+  background: rgba(9, 22, 46, 0.48);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 3px solid var(--cyan-500);
   border-radius: var(--radius-lg);
   padding: 28px;
+  box-shadow: 0 20px 50px rgba(4, 12, 28, 0.35);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .contact-panel h3 {
-  margin: 0;
-  font-size: 1.2rem;
+  margin: 0 0 4px;
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .contact-block {
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-block:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(0, 174, 239, 0.45);
+  transform: translateY(-1px);
 }
 
 .contact-block strong {
   display: block;
   margin-bottom: 6px;
-  color: #84dcff;
-  font-size: 0.94rem;
+  color: #7ee0ff;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
 }
 
 .contact-block p {
   margin: 0;
-  font-size: 0.9rem;
-  color: rgba(232, 241, 255, 0.9);
-  line-height: 1.7;
+  font-size: 0.89rem;
+  color: rgba(232, 241, 255, 0.92);
+  line-height: 1.72;
 }
 
 .contact-block a {
   color: var(--white);
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.45);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(126, 224, 255, 0.4);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.contact-block a:hover {
+  color: #7ee0ff;
+  border-bottom-color: #7ee0ff;
 }
 
 .inquiry-card {
-  background: var(--white);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
   color: var(--slate-900);
+  border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: var(--radius-lg);
-  padding: 32px;
-  box-shadow: var(--shadow-lg);
+  padding: 36px 34px 32px;
+  box-shadow: 0 28px 65px rgba(5, 16, 38, 0.36);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
+}
+
+.inquiry-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blue-600) 0%, var(--cyan-500) 55%, var(--orange-500) 100%);
 }
 
 .hp-field {
@@ -1468,20 +1514,21 @@ footer[id] {
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .form-group label,
 .group-label {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: var(--slate-700);
+  letter-spacing: 0.01em;
+  color: var(--navy-800);
 }
 
 .form-row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 16px;
 }
 
 .inquiry-card input[type="text"],
@@ -1489,21 +1536,27 @@ footer[id] {
 .inquiry-card input[type="tel"],
 .inquiry-card textarea {
   width: 100%;
-  padding: 11px 14px;
-  border: 1px solid var(--slate-200);
-  border-radius: var(--radius-sm);
+  padding: 12px 15px;
+  border: 1.5px solid #d5e1f2;
+  border-radius: 10px;
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--slate-900);
-  background: #fbfdff;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: var(--white);
+  box-shadow: 0 1px 2px rgba(15, 35, 71, 0.04) inset;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.inquiry-card input:hover,
+.inquiry-card textarea:hover {
+  border-color: #aac3e6;
 }
 
 .inquiry-card input:focus,
 .inquiry-card textarea:focus {
   outline: none;
-  border-color: var(--orange-500);
-  box-shadow: 0 0 0 3px rgba(245, 126, 32, 0.16);
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 4px rgba(0, 174, 239, 0.16);
   background: var(--white);
 }
 
@@ -1516,16 +1569,17 @@ footer[id] {
 .interest-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 13px;
+  gap: 7px;
+  padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid var(--slate-200);
-  background: var(--sky-50);
+  border: 1.5px solid #d5e1f2;
+  background: var(--white);
   color: var(--slate-700);
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   user-select: none;
+  box-shadow: 0 1px 4px rgba(15, 35, 71, 0.05);
   transition: all 0.18s ease;
 }
 
@@ -1535,22 +1589,31 @@ footer[id] {
 
 .interest-chip:hover {
   border-color: var(--blue-600);
+  color: var(--blue-600);
+  transform: translateY(-1px);
 }
 
 .interest-chip.active {
-  background: var(--blue-600);
-  border-color: var(--blue-600);
+  background: linear-gradient(135deg, var(--blue-600) 0%, #0077b8 100%);
+  border-color: transparent;
   color: var(--white);
+  box-shadow: 0 6px 16px rgba(0, 88, 151, 0.28);
+}
+
+.interest-chip.active::before {
+  content: "✓";
+  font-weight: 800;
+  font-size: 0.82rem;
 }
 
 .selected-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px;
-  border-radius: var(--radius-sm);
-  background: var(--sky-50);
-  border: 1px dashed var(--slate-200);
+  padding: 14px;
+  border-radius: 12px;
+  background: #f2f7ff;
+  border: 1.5px dashed #c2d6f0;
 }
 
 .selected-empty {
@@ -1672,8 +1735,19 @@ footer[id] {
 
 .btn-submit {
   width: 100%;
-  padding: 14px;
-  font-size: 1rem;
+  padding: 15px 22px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f57e20 0%, #dc6308 100%);
+  box-shadow: 0 10px 24px rgba(245, 126, 32, 0.36);
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #ff8c30 0%, #e46c10 100%);
+  box-shadow: 0 14px 30px rgba(245, 126, 32, 0.44);
+  transform: translateY(-2px);
 }
 
 /* ==================== FOOTER ==================== */
