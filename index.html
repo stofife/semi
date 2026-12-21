@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEMI | Otryskávacie zariadenia, trysky Flo-Blast™ a ochrana pracovníka</title>
+  <meta name="description" content="SEMI (Semi s.r.o.) - Mobilné otryskávacie kotly Pilot, trysky Flo-Blast™ 2026, ochranné masky, uhlíkové filtre, hadice a otryskávacie haly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+  <div id="obal">
+    <div id="top" aria-hidden="true"></div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+      <div class="container header-inner">
+        <a href="#top" class="logo" aria-label="SEMI s.r.o. Home">
+          <img src="img/logo-semi.svg" alt="SEMI" class="logo-tilt">
+          <span class="logo-suffix">s.r.o.</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <ul>
+            <li><a href="#top" data-i18n="nav.home">Domov</a></li>
+            <li><a href="#produkty" data-i18n="nav.produkty">Produkty</a></li>
+            <li><a href="#katalogy" data-i18n="nav.katalogy">Katalógy</a></li>
+            <li><a href="#galeria" data-i18n="nav.galeria">Galéria</a></li>
+            <li><a href="#formular" data-i18n="nav.kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <div class="lang-switch" id="lang-switch">
+          <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Language switch">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current" id="lang-current">SK</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="menu" aria-label="Select language">
+            <button type="button" role="menuitemradio" aria-checked="true" data-lang="sk" data-code="SK" class="lang-option active">
+              <span class="lang-code-badge">SK</span>
+              <span class="lang-name">Slovenčina</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="cs" data-code="CZ" class="lang-option">
+              <span class="lang-code-badge">CZ</span>
+              <span class="lang-name">Čeština</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="en" data-code="EN" class="lang-option">
+              <span class="lang-code-badge">EN</span>
+              <span class="lang-name">English</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="hero-eyebrow" data-i18n="hero.eyebrow">Profesionálna technika pre povrchovú úpravu</span>
+        <h1 data-i18n="hero.title">Otryskávanie, odsávanie, lakovanie - všetko, čo potrebujete</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Mobilné tlakové kotly, špičkové trysky Flo-Blast™, ochranné masky, uhlíkové filtre a kompletné otryskávacie haly od renomovaných európskych výrobcov.
+        </p>
+        <div class="hero-actions">
+          <a href="#produkty" class="btn-primary" data-i18n="hero.cta_products">Prezrieť produkty</a>
+          <a href="#katalogy" class="btn-secondary" data-i18n="hero.cta_catalogue">Katalóg Flo-Blast™ 2026</a>
+          <a href="#formular" class="btn-ghost" data-i18n="hero.cta_quote">Nezáväzný dopyt</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4 CATEGORY BANNER ==================== -->
+    <section id="banner" aria-label="Kategórie produktov">
+      <div class="banner-kategorie">
+        <button type="button" class="banner-polozka banner-zariadenia" data-target-cat="equipment">
+          <span class="banner-label">
+            <strong data-i18n="banner.zariadenia">Otryskávacie zariadenia</strong>
+            <small data-i18n="banner.zariadenia_sub">Kotly Pilot, ventily, trysky Flo-Blast™</small>
+          </span>
+        </button>
+        <button type="button" class="banner-polozka banner-haly" data-target-cat="halls-abrasives">
+          <span class="banner-label">
+            <strong data-i18n="banner.haly">Otryskávacie haly a kabínky</strong>
+            <small data-i18n="banner.haly_sub">Projekty na kľúč a zákazkové tryskanie</small>
+          </span>
+        </button>
+        <button type="button" class="banner-polozka banner-abrazivo" data-target-cat="nozzles">
+          <span class="banner-label">
+            <strong data-i18n="banner.abrazivo">Abrazívo a trysky</strong>
+            <small data-i18n="banner.abrazivo_sub">Oceľová drť, korund, granát, trysky</small>
+          </span>
+        </button>
+        <button type="button" class="banner-polozka banner-odevy" data-target-cat="masks">
+          <span class="banner-label">
+            <strong data-i18n="banner.masky">Ochranné masky a odevy</strong>
+            <small data-i18n="banner.masky_sub">Masky Panorama/Nova, filtre, koža</small>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <main>
+
+      <!-- ==================== ABOUT ==================== -->
+      <section id="onas" class="section section-light">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <span class="section-badge" data-i18n="onas.badge">O spoločnosti SEMI / Semi s.r.o.</span>
+            <h2 data-i18n="onas.heading">Kvalitná technika a náhradné diely pre zníženie vašich výrobných nákladov</h2>
+            <p data-i18n="onas.text">
+              Firma Semi s.r.o. (SEMI) ponúka široký sortiment mobilných tlakových nádob pre otryskávanie, lakovacích strojov a zariadení pre metalizáciu. V našej ponuke nájdete kompresory, spojky, hadice a ostatný potrebný materiál pre úpravu stlačeného vzduchu. Zabezpečujeme kompletné vybavenie pre pieskovačov, ochranu dýchacích ciest a hlavy - uhlíkové filtre Clemco a masky Panorama či NOVA 2000 zabezpečujú najvyšší komfort a ochranu pracovníka.
+            </p>
+          </div>
+          <div class="about-stats">
+            <div class="stat-card">
+              <strong data-i18n="onas.stat1_val">12 bar</strong>
+              <span data-i18n="onas.stat1_lbl">Pracovný tlak kotlov Pilot</span>
+            </div>
+            <div class="stat-card">
+              <strong data-i18n="onas.stat2_val">48 str.</strong>
+              <span data-i18n="onas.stat2_lbl">Katalóg trysiek Flo-Blast™ 2026</span>
+            </div>
+            <div class="stat-card">
+              <strong data-i18n="onas.stat3_val">SK / CZ / EU</strong>
+              <span data-i18n="onas.stat3_lbl">Technická podpora a dodávky</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PRODUCT SHOWCASE ==================== -->
+      <section id="produkty" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge" data-i18n="produkty.badge">Kompletný sortiment</span>
+            <h2 data-i18n="produkty.heading">Prehľad produktov</h2>
+            <p class="section-sub" data-i18n="produkty.sub">
+              Vyberte si kategóriu alebo vyhľadajte produkt podľa názvu či objednávacieho kódu (napr. PTK 200, OMP, FBC, Vortex). Každú položku môžete jedným kliknutím pridať do nezáväzného dopytu.
+            </p>
+          </div>
+
+          <div class="showcase-toolbar">
+            <div id="category-tabs" class="category-tabs" role="tablist"></div>
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="product-search" data-i18n-placeholder="produkty.search_placeholder"
+                placeholder="Hľadať produkt alebo kód (napr. PTK 200, Panorama, FBC, 724002)...">
+            </div>
+          </div>
+
+          <div id="product-grid" class="product-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== FLO-BLAST 2026 CATALOGUES ==================== -->
+      <section id="katalogy" class="section section-dark">
+        <div class="container">
+          <div class="section-header section-header-dark">
+            <span class="section-badge badge-light" data-i18n="katalogy.badge">Oficiálne katalógy 2026</span>
+            <h2 data-i18n="katalogy.heading">Katalóg trysiek Flo-Blast™ 2026</h2>
+            <p class="section-sub" data-i18n="katalogy.sub">
+              Kompletný 48-stranový technický katalóg britského výrobcu Flo-Blast™ priamo na prezretie alebo stiahnutie. Preskúmajte všetky rady trysiek, porovnanie materiálov a tabuľku spotreby vzduchu.
+            </p>
+          </div>
+
+          <div class="catalogue-feature">
+            <div class="catalogue-cover-col">
+              <div class="catalogue-cover-card">
+                <img src="img/floblast/floblast-cover.jpg" alt="Flo-Blast Nozzle Engineering 2026 Catalogue Cover">
+                <div class="catalogue-cover-actions">
+                  <button type="button" class="btn-primary" data-open-pdf="1" data-i18n="katalogy.open_pdf">Otvoriť katalóg online</button>
+                  <a href="catalogues/FloBlast-Catalogue-2026.pdf" download="FloBlast-Catalogue-2026.pdf" class="btn-outline-light" data-i18n="katalogy.download_pdf">Stiahnuť PDF (10 MB)</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="catalogue-toc-col">
+              <h3 data-i18n="katalogy.card_title">Flo-Blast™ Nozzle Engineering - Katalóg 2026 (HD)</h3>
+              <p class="catalogue-meta" data-i18n="katalogy.card_meta">PDF • 48 strán (27 dvojstrán) • Všetky rozmery a objednávacie kódy</p>
+              <p class="catalogue-desc" data-i18n="katalogy.card_desc">
+                Obsahuje kompletné špecifikácie Venturi, uhlových, valcových, Short Venturi, XL Performance 350, Double Venturi, Stick-Up, Water Induction, vnútorných potrubných, 360° a Banana trysiek vrátane karbidových dielov a tesnení.
+              </p>
+
+              <div class="toc-heading" data-i18n="katalogy.toc_heading">Obsah katalógu - kliknite pre otvorenie kapitoly</div>
+              <div id="floblast-toc" class="toc-grid"></div>
+            </div>
+          </div>
+
+          <!-- Liner Material Guide -->
+          <div class="catalogue-subblock">
+            <h3 data-i18n="katalogy.materials_heading">Výber materiálu vložky trysky (str. 3–5)</h3>
+            <div class="materials-grid">
+              <div class="material-card mat-tc">
+                <h4 data-i18n="katalogy.mat_tc_title">Tungsten Carbide (TC)</h4>
+                <p data-i18n="katalogy.mat_tc_desc">Vysoká húževnatosť a odolnosť proti nárazom. Ideálne pre náročné staveniskové podmienky, oceľovú drť a minerálne abrazíva.</p>
+              </div>
+              <div class="material-card mat-sic">
+                <h4 data-i18n="katalogy.mat_sic_title">Silicon Carbide (SSiC)</h4>
+                <p data-i18n="katalogy.mat_sic_desc">Ľahší ako karbid volfrámu s vyššou odolnosťou proti opotrebeniu. Znižuje únavu operátora pri dlhých zmenách.</p>
+              </div>
+              <div class="material-card mat-sialon">
+                <h4 data-i18n="katalogy.mat_sialon_title">SiAlON Ceramic</h4>
+                <p data-i18n="katalogy.mat_sialon_desc">Pokročilá nitridová keramika spájajúca vysokú lomovú húževnatosť s dlhou životnosťou pre viaczmennú priemyselnú prevádzku.</p>
+              </div>
+              <div class="material-card mat-bc">
+                <h4 data-i18n="katalogy.mat_bc_title">Boron Carbide (B₄C)</h4>
+                <p data-i18n="katalogy.mat_bc_desc">Najvyššia odolnosť voči oteru a najdlhšia životnosť. Ideálne pre agresívne abrazíva (korund, granát) a maximálnu produkciu.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Air & Pressure Reference Table -->
+          <div class="catalogue-subblock">
+            <h3 data-i18n="katalogy.air_heading">Orientačná spotreba vzduchu pri tlaku 7 bar (100 PSI) - str. 48</h3>
+            <div class="air-table-wrap">
+              <table class="air-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="katalogy.air_col_bore">Priemer trysky</th>
+                    <th data-i18n="katalogy.air_col_air">Spotreba vzduchu</th>
+                    <th data-i18n="katalogy.air_col_power">Príkon kompresora</th>
+                    <th data-i18n="katalogy.air_col_abr">Spotreba abrazíva</th>
+                  </tr>
+                </thead>
+                <tbody id="air-chart-body"></tbody>
+              </table>
+            </div>
+            <p class="catalogue-price-note" data-i18n="katalogy.price_note">
+              Aktuálne ceny v EUR / CZK a množstevné zľavy na trysky Flo-Blast™ vám radi pripravíme na základe vášho dopytu.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== GALLERY ==================== -->
+      <section id="galeria" class="section section-light">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge" data-i18n="galeria.badge">Z našej ponuky</span>
+            <h2 data-i18n="galeria.heading">Galéria techniky SEMI</h2>
+          </div>
+
+          <div class="slideshow">
+            <div class="slides">
+              <img src="img/galeria/semitech-zariadenie-1.png" class="slide active"
+                data-i18n-alt="gallery.alt_zariadenie" alt="SEMI otryskávacie zariadenie s príslušenstvom">
+              <img src="img/galeria/semitech-trysky.jpg" class="slide"
+                data-i18n-alt="gallery.alt_trysky" alt="SEMI sada otryskávacích trysiek">
+              <img src="img/galeria/semitech-nadoba.png" class="slide"
+                data-i18n-alt="gallery.alt_nadoba" alt="SEMI tlaková nádoba na otryskávanie">
+              <img src="img/galeria/semitech-filter-maska.jpg" class="slide"
+                data-i18n-alt="gallery.alt_filter" alt="SEMI uhlíkový filter a ochranná maska">
+              <img src="img/galeria/semitech-trysky2.png" class="slide"
+                data-i18n-alt="gallery.alt_trysky" alt="SEMI sada otryskávacích trysiek">
+              <img src="img/galeria/semitech-trysky3.png" class="slide"
+                data-i18n-alt="gallery.alt_trysky" alt="SEMI sada otryskávacích trysiek">
+            </div>
+            <button type="button" class="slide-prev" data-i18n-aria="slide.prev" aria-label="Predchádzajúci obrázok">&#10094;</button>
+            <button type="button" class="slide-next" data-i18n-aria="slide.next" aria-label="Ďalší obrázok">&#10095;</button>
+            <div class="slide-footer">
+              <span id="slide-caption" class="slide-caption"></span>
+              <div class="slide-dots"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== EMAIL INQUIRY FORM ==================== -->
+      <section id="formular" class="section section-inquiry">
+        <div class="container">
+          <div class="section-header section-header-dark">
+            <span class="section-badge badge-light" data-i18n="formular.badge">Rýchla cenová ponuka</span>
+            <h2 data-i18n="formular.heading">Nezáväzný dopyt / Kontaktný formulár</h2>
+            <p class="section-sub" data-i18n="formular.sub">
+              Označte, o čo máte záujem, alebo pridajte konkrétne položky priamo z prehľadu produktov. Odpovieme vám s technickým odporúčaním a cenovou ponukou.
+            </p>
+          </div>
+
+          <div class="inquiry-grid">
+            <!-- Contact info column -->
+            <aside class="contact-panel">
+              <h3 data-i18n="formular.info_title">Kontakt &amp; technické poradenstvo</h3>
+
+              <div class="contact-block">
+                <strong data-i18n="formular.info_sk">SEMI - Semi s.r.o. (Slovenská republika)</strong>
+                <p>
+                  Hollého 620/16, 920 41 Leopoldov<br>
+                  Mobil: <a href="tel:+421907632344">+421 907 632 344</a><br>
+                  Tel. / Fax: <a href="tel:+421444352562">+421 44 435 25 62</a><br>
+                  E-mail: <a href="mailto:semi@semi.sk">semi@semi.sk</a> / <a href="mailto:office@semi.sk">office@semi.sk</a><br>
+                  Web: <a href="https://www.semi.sk" target="_blank" rel="noopener">www.semi.sk</a>
+                </p>
+              </div>
+
+              <div class="contact-block">
+                <strong data-i18n="formular.info_cz">SemiTech - Česká republika</strong>
+                <p>
+                  Tel.: <a href="tel:+420737137211">+420 737 137 211</a><br>
+                  E-mail: <a href="mailto:info@semitech.cz">info@semitech.cz</a><br>
+                  Web: <a href="https://www.semitech.cz" target="_blank" rel="noopener">www.semitech.cz</a>
+                </p>
+              </div>
+
+              <div class="contact-block">
+                <strong data-i18n="formular.info_services">Zákazkové pieskovacie práce (box 8 × 4 × 3 m)</strong>
+                <p>
+                  Ing. Vladimír Varmeďa - Michalovce<br>
+                  Tel.: <a href="tel:+421910329717">+421 910 32 97 17</a><br>
+                  E-mail: <a href="mailto:varmeda@centrum.sk">varmeda@centrum.sk</a>
+                </p>
+              </div>
+            </aside>
+
+            <!-- Interactive inquiry form -->
+            <form id="inquiry-form" class="inquiry-card" action="send-inquiry.php" method="post" novalidate>
+              <!-- Honeypot field for bots -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form-group">
+                <label class="group-label" data-i18n="formular.label_interests">O čo máte záujem? (môžete vybrať viac možností)</label>
+                <div id="interest-chips" class="interest-chips"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="group-label" data-i18n="formular.label_selected">Vybrané produkty z katalógu</label>
+                <div id="inquiry-selected-list" class="selected-list"></div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="firma" data-i18n="formular.label_firma">Názov firmy *</label>
+                  <input type="text" id="firma" name="firma" data-i18n-placeholder="formular.placeholder_firma" placeholder="Napr. KOVO Strojárne s.r.o." required>
+                </div>
+                <div class="form-group">
+                  <label for="meno" data-i18n="formular.label_meno">Meno a priezvisko</label>
+                  <input type="text" id="meno" name="meno" data-i18n-placeholder="formular.placeholder_meno" placeholder="Vaše meno">
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="email" data-i18n="formular.label_email">E-mail *</label>
+                  <input type="email" id="email" name="email" data-i18n-placeholder="formular.placeholder_email" placeholder="vas@email.sk" required>
+                </div>
+                <div class="form-group">
+                  <label for="telefon" data-i18n="formular.label_telefon">Telefón</label>
+                  <input type="tel" id="telefon" name="telefon" data-i18n-placeholder="formular.placeholder_telefon" placeholder="+421 / +420 ...">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="produkt" data-i18n="formular.label_produkt">Ďalšie produkty / objednávacie kódy</label>
+                <input type="text" id="produkt" name="produkt" data-i18n-placeholder="formular.placeholder_produkt" placeholder="Napr. Pilot 200, FBC 32-5/50 (3 ks), Maska Panorama...">
+              </div>
+
+              <div class="form-group">
+                <label for="dotaz" data-i18n="formular.label_dotaz">Váš dotaz / technické požiadavky *</label>
+                <textarea id="dotaz" name="dotaz" rows="4" data-i18n-placeholder="formular.placeholder_dotaz" placeholder="Popíšte požadovaný materiál, množstvo, pracovný tlak alebo termín dodania..." required></textarea>
+              </div>
+
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+              <button type="submit" class="btn-submit" data-i18n="formular.submit">Odoslať dopyt e-mailom</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="img/logo-semi.svg" alt="SEMI" class="footer-logo">
+          <p>&copy; 2026 SEMI / Semi s.r.o. - <span data-i18n="footer.rights">Všetky práva vyhradené.</span></p>
+        </div>
+        <div class="footer-contacts">
+          <a href="tel:+421907632344">+421 907 632 344</a>
+          <span>•</span>
+          <a href="mailto:semi@semi.sk">semi@semi.sk</a>
+          <span>•</span>
+          <a href="mailto:office@semi.sk">office@semi.sk</a>
+          <span>•</span>
+          <span>www.semi.sk</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div id="product-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-product">
+      <button type="button" class="modal-close" data-i18n-aria="modal.close" aria-label="Zavrieť">&times;</button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PDF CATALOGUE VIEWER MODAL ==================== -->
+  <div id="pdf-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-pdf">
+      <div class="pdf-modal-bar">
+        <strong>Flo-Blast™ Nozzle Engineering - Catalogue 2026</strong>
+        <div class="pdf-modal-actions">
+          <a href="catalogues/FloBlast-Catalogue-2026.pdf" download="FloBlast-Catalogue-2026.pdf" class="btn-outline-light btn-sm" data-i18n="katalogy.download_pdf">Stiahnuť PDF (10 MB)</a>
+          <button type="button" class="modal-close modal-close-inline" data-i18n-aria="modal.close" aria-label="Zavrieť">&times;</button>
+        </div>
+      </div>
+      <iframe id="pdf-iframe" title="Flo-Blast 2026 Catalogue PDF" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING INQUIRY PILL & TOAST ==================== -->
+  <a href="#formular" id="inquiry-fab" class="inquiry-fab" aria-label="Prejsť na dopyt">
+    <span data-i18n="fab.label">Dopyt</span>
+    <span id="inquiry-fab-count" class="fab-badge">0</span>
+  </a>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/catalog-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

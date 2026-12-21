@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 38" role="img" aria-label="SEMI logo">
+  <!-- 4x3 cyan grid mark -->
+  <g fill="#00aeef">
+    <rect x="4" y="8.5" width="7.4" height="7.4"/>
+    <rect x="12.8" y="8.5" width="7.4" height="7.4"/>
+    <rect x="21.6" y="8.5" width="7.4" height="7.4"/>
+    <rect x="30.4" y="8.5" width="7.4" height="7.4"/>
+
+    <rect x="4" y="17.2" width="7.4" height="7.4"/>
+    <rect x="12.8" y="17.2" width="7.4" height="7.4"/>
+    <rect x="21.6" y="17.2" width="7.4" height="7.4"/>
+    <rect x="30.4" y="17.2" width="7.4" height="7.4"/>
+
+    <rect x="4" y="25.9" width="7.4" height="7.4"/>
+    <rect x="12.8" y="25.9" width="7.4" height="7.4"/>
+    <rect x="21.6" y="25.9" width="7.4" height="7.4"/>
+    <rect x="30.4" y="25.9" width="7.4" height="7.4"/>
+  </g>
+
+  <!-- SEMI wordmark -->
+  <g fill="#005897">
+    <!-- S -->
+    <path d="M42 8.5 H68.5 V14.1 H49.6 V18.5 H68.5 V33.3 H42 V27.7 H60.5 V24.1 H42 Z"/>
+    <!-- E -->
+    <path d="M73 8.5 H99.5 V14.1 H81 V18.1 H94.2 V23.6 H81 V27.7 H99.5 V33.3 H73 Z"/>
+    <!-- M -->
+    <path d="M104 8.5 H137.2 V33.3 H129.6 V14.1 H124.5 V24.6 H116.8 V14.1 H111.7 V33.3 H104 Z"/>
+    <!-- i stem with circular notch for dot -->
+    <path d="M141.7 13.6 A5.7 5.7 0 0 0 149.7 13.6 V33.3 H141.7 Z"/>
+  </g>
+
+  <!-- Red dot on i -->
+  <circle cx="145.7" cy="8.5" r="4.4" fill="#ee1d23"/>
+</svg>
